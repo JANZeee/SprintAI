@@ -1,0 +1,70 @@
+#segment-form {
+  font-variant-numeric: tabular-nums;
+}
+#segment-form .seg-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  border-block: 1px solid var(--line);
+  padding: 8px 0;
+  font-size: 13px;
+}
+#segment-form .seg-row {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#segment-form .field {
+  margin: 10px 0 5px;
+  min-width: 0;
+}
+#segment-form .link {
+  color: #2069b9;
+}
+#segment-form .link:hover {
+  text-decoration: underline;
+}
+#seg-time {
+  padding: 8px 10px;
+  background: var(--bg);
+  border-radius: 7px;
+  height: 39px;
+}
+#seg-result {
+  display: block;
+  padding: 12px;
+  border-radius: 9px;
+  margin: 14px 0 9px;
+  background: #eff6ff;
+  color: #194e87;
+  font-size: 14px;
+  font-weight: 600;
+}
+#segment-form .foot {
+  flex-wrap: wrap;
+  margin-top: 16px;
+  align-items: center;
+}
+#segment-form #seg-clear {
+  margin-right: auto;
+  color: #ab3e1e;
+}
+@media (max-width: 420px) {
+  #segment-form .btn {
+    padding: 0 12px;
+  }
+  #segment-form .field,
+  #segment-form .link {
+    font-size: 12px;
+    white-space: normal;
+  }
+  #segment-form .seg-row {
+    gap: 8px;
+  }
+  #seg-result {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,117 @@
+Injuries and Sports Medicine — Strategic Prevention Program of Hamstring Injuries in Sprinters
+
+Yusaku Sugiura, Yuji Takazawa, Kazuhiko Yamazaki, Kazuhiko Sakuma (2022)
+
+https://www.intechopen.com/chapters/84322
+
+CC BY 3.0
+
+IntechOpen, ISBN 978-1-80356-831-7
+https://doi.org/10.5772/intechopen.108075
+© 2022 The Author(s). Licensee IntechOpen. This chapter is distributed under the terms of the Creative Commons Attribution 3.0 License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.
+https://creativecommons.org/licenses/by/3.0/
+Selected original English text. SprintAI extracted sections and paragraphs, normalized whitespace and flattened typographical formatting. Figures, tables and other material are omitted. Chinese notes are separate editorial commentary.
+
+
+3. Biomechanics of high-speed running regarding hamstring injuries
+
+A complete running cycle, that is, symmetrical and linear movement [19] in a sprinter includes two main phases: the contact phase in which the foot is in contact with the ground and the swing phase in which the foot is not in contact with the ground. Two main phases can be further divided into subphases: early contact (braking), late contact (population), early swing (thigh forward), and late swing (thigh back) (Figure 2) [19, 20].
+
+In sprinters, hamstring injuries occur during high speed running, most likely because of the hamstrings along with its complex actions. The mechanism underlying this is attributed to its feature of being a biarticular muscle [14, 21], and its double innervation [22] works very rapidly to generate a large amount of power.
+
+As hamstrings muscles are mainly hip extensors, they work in the late swing phase of sprinting to concentrically and quickly get the thigh back [2, 4] while acting as knee flexors to eccentrically decelerate the forward swing of the lower leg [2, 4, 14]. In the early contact phase, the hamstrings apply concentric action as knee flexor and hip extensor muscles to reduce the loss in running speed, which shifts the body’s center of gravity forward smoothly [14, 23]. To maximize running speed during sprinting, the hamstrings must generate a large amount of power in these phases [2, 3, 24].
+
+From the late swing phase to the early contact phase during full-speed running, the hamstrings must rapidly switch from eccentric contractions to concentric contractions (stretch-shortening cycle) [14, 15, 16] while under the influence of the contractile activity of the quadriceps femoris muscle [25]. These actions generate high forces, which have been postulated to be related to hamstring injuries [15], are commonly seen in sprinters [26, 27].
+
+Most researchers investigating the role of the hamstring during sprint argue that the late swing phase is likely to be the point in the running cycle at which the hamstrings are most susceptible to injuries [18, 28, 29, 30, 31, 32]. A few researchers speculated that the early contact phase would be the highest risk point of sprint [4, 24]. Most of the injuries occur during the late swing and early contact phases of running.
+
+
+5.2.6 Muscle fatigue condition: a crucial risk factor for hamstring injuries
+
+Usual training has sufficient volume and intensity to cause overload, followed by acute fatigue [19]. The yearly summation of several training programs will result in greater fatigue and subsequent supercompensation response [56]. This adaptive response will leave the participant in a healthier state than the previous state [56]. Therefore, usual sprint training for submaximal and maximal running contains several runs. Even if the program could prevent hamstring injuries during submaximal/maximal running with a sufficient volume for several runs in usual training, the incidence of hamstring injuries did not decrease (Figure 8).
+
+Fatigue has an impact on muscle activation and function, including lumbopelvic control, knee stability, leg stiffness, and muscle-tendon unit energy transfer [53]. Alterations in running kinematics, such as the “Groucho position” caused by fatigue, minimize exercise efficiency while elevating force moments. Additionally, it is associated with increased stress on contractile muscle units. Theoretically, there is a risk of damage to the hamstrings [53].
+
+In usual training, which causes muscle fatigue following several runs, the physical performance of increased strength, agility, and flexibility with prevention programs may not have positive effects on hamstring activation and function. Hamstring injury prevention program had no effect on the fatigued hamstrings, muscle groups, hip extensors, and knee flexors.
+
+
+6. Practical applications
+
+The combination of three programs, agility, strength, and flexibility contributes well to sprinters for the prevention of muscle injuries. Moreover, the prescription should consider conditioning depending on sprinters.
+
+In running-based training, clarifying and considering the time set for a distance are important to not only improve performance but also prevent injuries. In usual training for several runs, it is difficult to clear the set time because of fatigue caused by repeated running. At that time, “Groucho running” patterns may be observed because of poor muscle activation and function [53]. A sprinter unable to clear the time set by the coach will not achieve the training purpose. Therefore, for running-based training, sprinters should carefully monitor the running time and inform the training load so that the athletes are objectively exposed to the appropriate training volume [54].
+
+Furthermore, it is also important to subjectively consider fatigue. Coaches should check the physical condition (degree of fatigue) of the sprinters before training using a numerical value (e.g., visual analog scale) to quantify the physical condition of the sprinters (Table 4). Sprinters should measure body temperature, heart rate, and flexibility in the morning daily and translate their values into subjective physical condition on a scale of 1 (very bad) to 5 (very good). If sprinters rate themselves as a scale 1 or 2 when they experience muscle pain or tightness, then their coach can make sprinters stop training or practice training with quality and volume adjustment. Sprinters often rate themselves as scale 3 or 4. Sprinters rate themselves as 5 that is led by peaking for a match.
+
+Coaches, trainers, and sports doctors encourage sprinters in training cessation for objective and subjective monitoring of the degree of fatigue and to avoid the risk of injuries.
+
+Regardless of the training efficacy, the presence of risk factors makes the program unacceptable. Therefore, monitoring is necessary to ensure the efficacy of provided training without spikes in training load or any risks for hamstring injuries [54].
+
+
+7. Implications and future directions
+
+Future research should verify the effectiveness of this preventive program for hamstring injuries in sprinters. In addition, for more effective prevention, nonmodifiable factors such as anterior pelvic tilt, fiber-type distribution, and previous injury [62] may have been taken into consideration during program execution [6].
+
+References from the source chapter
+[1] Mero A, Komi PV. Effects of supramaximal velocity on biomechanical variables in sprinting. Journal of Applied Biomechanics. 1985;1:240-252. DOI: 10.1123/ijsb.1.3.240
+[2] Ae M, Miyashita K, Yokoi T, Hashihara Y. Mechanical power and work done by the muscle of the lower limb during running at different speeds. Biomechanics X-B 1987, 6. J Biomech Kinetic limitations of maximal sprinting speed. 1983;16(79-83):895-899. DOI: 10.1016/0021-9290(83)90048-9
+[3] Chapman AE, Caldwell GE. Kinetic limitations of maximal sprinting speed. Journal of Biomechanics. 1983;16:79-83
+[4] Mann RV. A kinetic analysis of sprinting. Medicine and Science in Sports and Exercise. 1981;13(5):325-328. DOI: 10.1249/00005768-198105000-00010
+[5] Dalton SL, Kerr ZY, Dompier TP. Epidemiology of hamstring strains in 25 NCAA sports in the 20092010 to 20132014 academic years. The American Journal of Sports Medicine. 2015;43(11):2671-2679. DOI: 10.1177/0363546515599631
+[6] Sugiura Y, Sakuma K, Sakuraba K, Sato Y. Prevention of hamstring injuries in collegiate sprinters. Orthopaedic Journal of Sports Medicine. 2017;5(1):2325967116681524. DOI: 10.1177/2325967116681524
+[7] Brukner P, Khan K. Clinical Sports Medicine. 3rd ed. New Zealand, Australia: McGraw-Hill Medical; 2009
+[8] Van der Made AD, Wieldraaijer T, Kerkhoffs GM, Kleipool RP, Engebretsen L, van Dijk CN, et al. The hamstring muscle complex. Knee Surgery, Sports Traumatology, Arthroscopy. 2015;23(7):2115-2122. DOI: 10.1007/s00167-013-2744-0
+[9] Woodley SJ, Storey RN. Review of hamstring anatomy. Aspetar Sports Medicine Journal. 2013;2:432-437
+[10] Burkett LN. Investigation into hamstring strains: The case of the hybrid muscle. The Journal of Sports Medicine. 1975;3(5):228-231. DOI: 10.1177/036354657500300504
+[11] Clanton TO, Coupe KJ. Hamstring Straing in athletes; diagnosis and treatment. The Journal of the American Academy of Orthopaedic Surgeons. 1998;6(4):237-248. DOI: 10.5435/00124635-199807000-00005
+[12] Pollock N, Kelly S, Lee J, Stone B, Giakoumis M, Polglass G, et al. A 4-year study of hamstring injury outcomes in elite track and field using the British athletics rehabilitation approach. British Journal of Sports Medicine. 2022;56(5):257-263. DOI: 10.1136/bjsports-2020-103791
+[13] Pollock N, James SLJ, Lee JC, Chakraverty R. British athletics muscle injury classification: A new grading system. British Journal of Sports Medicine. 2014;48(18):1347-1351. DOI: 10.1136/bjsports-2013-093302
+[14] Simonsen EB, Thomsen L, Klausen K. Activity of mono-and biarticular leg muscles during sprint running. European Journal of Applied Physiology and Occupational Physiology. 1985;54(5):524-532. DOI: 10.1007/BF00422964
+[15] Stanton P. Hamstring injuries and eccentric exercise. EXCEL. 1986;3:13-15
+[16] Stanton P, Purdham C. Hamstring injuries in sprinting—The role of eccentric exercise. The Journal of Orthopaedic and Sports Physical Therapy. 1989;10(9):343-349. DOI: 10.2519/jospt.1989.10.9.343
+[17] Jonkers I, Stewart C, Spaepen A. The complementary role of the plantarflexors, hamstrings and gluteus maximus in the control of stance limb stability during gait. Gait &amp; Posture. 2003;17(3):264-272. DOI: 10.1016/s0966-6362(02)00102-9
+[18] Schache AG, Dorn TW, Blanch PD, Brown NA, Pandy MG. Mechanics of the human hamstring muscles during sprinting. Medicine and Science in Sports and Exercise. 2012;44(4):647-658. DOI: 10.1249/MSS.0b013e318236a3d2
+[19] Sugiura Y, Sakuma K, Fujita S, Aoki K, Takazawa Y. Effects of various numbers of runs on the success of hamstring injury prevention program in sprinters. International Journal of Environmental Research and Public Health. 2022;19(15):9373. DOI: 10.3390/ijerph19159375
+[20] Howard RM, Conway R, Harrison AJ. Muscle activity in sprinting: A review. Sports Biomechanics. 2018;17(1):1-17. DOI: 10.1080/14763141.2016.1252790
+[21] Orchard J. Biomechanics of muscle strain injury. N Z J Sports Med. 2002;30:92-98
+[22] Clanton TO, Coupe KJ. Hamsting strains in athletes: Diagnosis and treatment. The Journal of the American Academy of Orthopaedic Surgeons. 1998;6(4):237-248. DOI: 10.5435/00124635-199807000-00005
+[23] Alonso J, McHugh MP, Mullaney MJ, Tyler TF. Effect of hamstring flexibility on isometric knee flexion angle-torque relationship. Scandinavian Journal of Medicine &amp; Science in Sports. 2009;19(2):252-256. DOI: 10.1111/j.1600-0838.2008.00792.x
+[24] Mann R, Sprague P. A kinetic analysis of the ground leg during sprint running. Research Quarterly for Exercise and Sport. 1980;51(2):334-348. DOI: 10.1080/02701367.1980.10605202
+[25] Sugiura Y, Sakuma K, Fujita S, Sakuraba K. Hamstring injury prevention program and recommendation for stride frequency during tow-training optimization. Applied Sciences. 2021;11(14):6500. DOI: 10.3390/app11146500
+[26] Jönhagen S, Németh G, Eriksson E. Hamstring injuries in sprinters. The role of concentric and eccentric hamstring muscle strength and flexibility. The American Journal of Sports Medicine. 1994;22(2):262-266. DOI: 10.1177/036354659402200218
+[27] Lysholm J, Wiklander J. Injuries in runners. The American Journal of Sports Medicine. 1987;15(2):168-171. DOI: 10.1177/036354658701500213
+[28] Chumanov ES, Heiderscheit BC, Thelen DG. Hamstring musculotendon dynamics during stance and swing phases of high-speed running. Medicine and Science in Sports and Exercise. 2011;43(3):525-532. DOI: 10.1249/MSS.0b013e3181f23fe8
+[29] Fiorentino NM, Rehorn MR, Chumanov ES, Thelen DG, Blemker SS. Computational models predict larger muscle tissue strains at faster sprinting speeds. Medicine and Science in Sports and Exercise. 2014;46(4):776-786. DOI: 10.1249/MSS.0000000000000172
+[30] Heiderscheit BC, Hoerth DM, Chumanov ES, Swanson SC, Thelen BJ, Thelen DG. Identifying the time of occurrence of a hamstring strain injury during treadmill running: A case study. Clinical Biomechanics (Bristol Avon). 2005;20(10):1072-1078. DOI: 10.1016/j.clinbiomech.2005.07.005
+[31] Higashihara A, Nagano Y, Ono T, Fukubayashi T. Relationship between the peak time of hamstring stretch and activation during sprinting. European Journal of Sport Science. 2016;16(1):36-41. DOI: 10.1080/17461391.2014.973913
+[32] Schache AG, Wrigley TV, Baker R, Pandy MG. Biomechanical response to hamstring muscle strain injury. Gait &amp; Posture. 2009;29(2):332-338. DOI: 10.1016/j.gaitpost.2008.10.054
+[33] Agre JC. Hamstring injuries. Proposed aetiological factors, prevention, and treatment. Sports Medicine. 1985;2(1):21-33. DOI: 10.2165/00007256-198502010-00003
+[34] Worrell TW. Factors associated with hamstring injuries: An approach to treatment and preventative measures. Sports Medicine. 1994;17(5):338-345. DOI: 10.2165/00007256-199417050-00006
+[35] Devlin L. Recurrent posterior thigh symptoms detrimental to performance in rugby union: Predisposing factors. Sports Medicine. 2000;29(4):273-287. DOI: 10.2165/00007256-200029040-00005
+[36] Proske U, Morgan DL, Brockett CL, Percival P. Identifying athletes at risk of hamstring strains and how to protect them. Clinical and Experimental Pharmacology &amp; Physiology. 2004;31(8):546-550. DOI: 10.1111/j.1440-1681.2004.04028.x
+[37] Sugiura Y, Saito T, Sakuraba K, Sakuma K, Suzuki E. Strength deficits identified with concentric action of the hip extensors and eccentric action of the hamstrings predispose to hamstring injuryin elite sprinters. The Journal of Orthopaedic and Sports Physical Therapy. 2008;38(8):457-464. DOI: 10.2519/jospt.2008.2575
+[38] Brockett CL, Morgan DL, Proske U. Human hamstring muscles adapt to eccentric exercise by changing optimum length. Medicine and Science in Sports and Exercise. 2001;33(5):783-790. DOI: 10.1097/00005768-200105000-00017
+[39] Ekstrand J, Gillquist J. Soccer injuries and their mechanisms: A prospective study. Medicine and Science in Sports and Exercise. 1983;15(3):267-270. DOI: 10.1249/00005768-198315030-00014
+[40] Askling CM, Tengvar M, Thorstensson A. Acute hamstring injuries in Swedish elite football: Aprospective randomised controlled clinical trial comparing two rehabilitation protocols. British Journal of Sports Medicine. 2013;47(15):953-959. DOI: 10.1136/bjsports-2013-092165
+[41] Heiderscheit BC, Sherry MA, Silder A, Chumanov ES, Thelen DG. Hamstring strain injuries: Recommendations for diagnosis, rehabilitation, and injury prevention. The Journal of Orthopaedic and Sports Physical Therapy. 2010;40(2):67-81. DOI: 10.2519/jospt.2010.3047
+[42] Arnason A, Andersen TE, Holme I, Engebretsen L, Bahr R. Prevention of hamstring strains in elite soccer: An intervention study. Scandinavian Journal of Medicine &amp; Science in Sports. 2008;18(1):40-48. DOI: 10.1111/j.1600-0838.2006.00634.x
+[43] Mjølsnes R, Arnason A, Østhagen T, Raastad T, Bahr RAA. A 10-week randomized trial comparing eccentric vs. concentric hamstring strength training in well-trained soccer players. Scandinavian Journal of Medicine &amp; Science in Sports. 2004;14(5):311-317. DOI: 10.1046/j.1600-0838.2003.367.x
+[44] Joyce D, Lewindon D. Retraining the injured athlete. In: Joyce D, Lewindon D, editors. High-Performance Training for Sports. Champaign, IL: Human Kinetics Publishers; 2014. pp. 85-96
+[45] Sugiura Y, Aoki J. Effects of supramaximal running on stride frequency and stride length in sprinters. Advances in Exercise and Sports Physiology. 2008;14:9-17
+[46] Ae M, Itoh N, Muraki Y, Miyashita K. Optimal tension of isotonic towing for sprint training. In: Proceedings of the XV Congress of International Society of Biomechanics. Jyvaskyla, Finland; 1995
+[47] Ito N. Effects of towing system used a pulley on sprinting. Sprint Res. 1998;8:29-37 (In Japanese)
+[48] Sugiura Y, Migita T, Sakuraba K, Sakuma K, Aoki J. Effects of tow training on delayed-onset muscle soreness and serum CK activity for sprinters who are accustomed to supramaximal running. Jpn J Clin Sports Med. 2009;17:247-254 (In Japanese)
+[49] Mero A, Komi PV. Force-, EMG-, and elasticity-velocity relationships at submaximal, maximal and supramaximal running speeds in sprinters. European Journal of Applied Physiology and Occupational Physiology. 1986;55(5):553-561. DOI: 10.1007/BF00421652
+[50] Dintiman GB. Training the sprinter. In: Cooper JM, editor. What Research Tells the Coach about Sprinting. Reston, VA: AAHPER Publications; 1974. pp. 49-81
+[51] Hicks D. Resisted and assisted sprint training: Determining the transfer to maximal sprinting. New Studies In Athletics. 2018;32:35-51
+[52] Mero A, Komi PV, Rusko H, Hirvonen J. Neuromuscular and anaerobic performance of sprinters at maximal and supramaximal speed. International Journal of Sports Medicine. 1987;8(Suppl. 1):55-60. DOI: 10.1055/s-2008-1025704
+[53] Huygaerts S, Cos F, Cohen DD, Calleja-González J, Guitart M, Blazevich AJ, et al. Mechanisms of hamstring strain injury: Interactions between fatigue, muscle Activationand function. Sports. 2020;8(5):65. DOI: 10.3390/sports8050065
+[54] Wing C, Bishop C. Hamstring strain injuries: Incidence, mechanisms, risk factors, and training recommendations. Strength &amp; Conditioning Journal. 2020;42(3):40-57. DOI: 10.1519/SSC.0000000000000538
+[55] Papadopoulos GST, Siatras T, Kellis S. The effect of static and dynamic stretching exercises on the maximal isokinetic strength of the knee extensors and flexors. Isokinetics and Exercise Science. 2005;13(4):285-291. DOI: 10.3233/IES-2005-0216
+[56] Rosenblett B. Planning a performance programme. In: Joyce D, Lewindon D, editors. High-Performance Training for Sports. Champaign, IL: Human Kinetics Publishers; 2014. p. 247
+[57] Witte RS, Kim K, Martin BJ, O’Donnell M. Effect of fatigue on muscle elasticity in the human forearm using ultrasound strain imaging. In: Conf Proc IEEE Eng Med Biol Soc. Proceedings of the Annu Int Conf IEEE Eng Med Biol Soc Annu Conf. Piscataway, NJ: IEEE Service Center; 2006. pp. 4490-4493. DOI: 10.1109/IEMBS.2006.260850
+[58] Bouillard K, Jubeau M, Nordez A, Hug F. Effect of vastus lateral is fatigue on load sharing between quadriceps femoris muscles during isometric knee extensions. Journal of Neurophysiology. 2014;111(4):768-776
+[59] Miyamoto N, Hirata K, Inoue K, Hashimoto T. Muscle stiffness of the vastus lateralis in sprinters and long-distance runners. Medicine and Science in Sports and Exercise. 2019;51(10):2080-2087. DOI: 10.1249/MSS.0000000000002024
+[60] Baker D. Recent trends in high-intensity aerobic training for field sports. Proof Strength Cond. 2011;22:38
+[61] Lord C, Ma’ayah F, AJAJ B. Change in knee flexor torque after fatiguing exercise identifies previous hamstring injury in football players. Scandinavian Journal of Medicine &amp; Science in Sports. 2018;28(3):1235-1243. DOI: 10.1111/sms.13007
+[62] Opar DA, Williams MD, Shield AJ. Hamstring strain injuries: Factors that lead to injury and re-injury. Sports Medicine. 2012;42(3):209-226. DOI: 10.2165/11594800-000000000-00000

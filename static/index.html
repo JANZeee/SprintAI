@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SprintAI · 短跑技术分析</title>
+    <link rel="icon" href="/static/mark.svg" />
+    <link rel="stylesheet" href="/static/app.css" />
+    <link rel="stylesheet" href="/static/compare.css" />
+    <link rel="stylesheet" href="/static/coach.css" />
+    <link rel="stylesheet" href="/static/providers.css" />
+    <link rel="stylesheet" href="/static/segment.css" />
+    <link rel="stylesheet" href="/static/filmstrip.css" />
+    <link rel="stylesheet" href="/static/report_graph.css" />
+    <link rel="stylesheet" href="/static/report.css" />
+    <script src="/static/alignment.js" defer></script>
+    <script src="/static/app.js" defer></script>
+    <script src="/static/compare.js" defer></script>
+    <script src="/static/knowledge.js" defer></script>
+    <script src="/static/providers.js" defer></script>
+    <script src="/static/brief.js" defer></script>
+    <script src="/static/segment.js" defer></script>
+    <script src="/static/guidance.js" defer></script>
+    <script src="/static/report_graph.js" defer></script>
+    <script src="/static/filmstrip.js" defer></script>
+    <script src="/static/report.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="/" aria-label="SprintAI 首页"
+          ><img src="/static/mark.svg" alt="" />Sprint<span>AI</span></a
+        >
+        <nav>
+          <button data-page="lab" class="active">分析工作台</button
+          ><button data-page="compare">动作对比</button><button data-page="history">训练记录</button>
+        </nav>
+        <div class="spacer"></div>
+        <button class="health" id="health"><i></i><span>本机 · 教练设置</span></button>
+        <div class="divider"></div>
+        <button id="kbOpen" class="quiet" title="本地知识库">
+          <i data-i="book-open"></i><span>知识库</span>
+        </button>
+        <button id="guide" class="quiet" title="使用指南">
+          <i data-i="circle-help"></i><span>使用指南</span>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div class="introTitle">
+          <div class="hline">
+            <h1 id="title">短跑技术分析</h1>
+            <button id="stage" class="stage">途中跑<i data-i="chevron-down"></i></button>
+          </div>
+          <div id="meta" class="meta">正在读取本地训练记录…</div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="cpCoach" hidden><i data-i="sparkles"></i>AI 教练</button>
+          <button class="btn" id="compareShot" hidden><i data-i="image-down"></i>导出对比</button>
+          <button class="btn" id="export"><i data-i="download"></i>导出结果</button
+          ><button id="import" class="btn primary"><i data-i="upload"></i>导入视频</button>
+        </div>
+      </div>
+      <section id="lab" class="grid" hidden>
+        <div id="player" class="player">
+          <video id="video" preload="auto" playsinline muted disablepictureinpicture></video>
+          <canvas id="bones"></canvas>
+          <div class="topShade"></div>
+          <div class="bottomShade"></div>
+          <div class="vtop">
+            <span id="demoBadge" class="vbadge">示例 · 原片含骨架</span>
+            <div class="modes">
+              <button data-mode="original">原片</button><button data-mode="overlay">叠加</button
+              ><button data-mode="skeleton">纯骨架</button>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="seek" id="seek">
+              <div class="rail">
+                <div id="played"></div>
+                <div id="markers"></div>
+              </div>
+              <input id="progress" type="range" aria-label="定位视频帧" min="0" max="121" value="36" />
+            </div>
+            <div class="controlRow">
+              <button id="play" aria-label="播放" title="播放 / 暂停（空格）"><i data-i="play"></i></button>
+              <button id="prev" aria-label="上一帧" title="上一帧（←）"><i data-i="step-back"></i></button>
+              <button id="next" aria-label="下一帧" title="下一帧（→）"><i data-i="step-forward"></i></button>
+              <span id="time"></span>
+              <div class="spacer"></div>
+              <span id="counter"></span>
+              <div class="speedBox">
+                <button id="speed">0.5×<i data-i="chevron-down"></i></button>
+                <div id="speeds" hidden></div>
+              </div>
+              <button id="fullscreen" aria-label="全屏" title="全屏预览"><i data-i="maximize"></i></button>
+            </div>
+          </div>
+        </div>
+        <section class="card side">
+          <div class="tabs">
+            <button data-tab="live" class="active"><i data-i="activity"></i>动作数据</button
+            ><button data-tab="coach"><i data-i="sparkles"></i>AI 教练</button>
+          </div>
+          <div id="live">
+            <div class="angleGrid">
+              <div class="row labels">
+                <span
+                  >关节内角<button class="tip" data-guide="angles" aria-label="角度说明">
+                    <i data-i="info"></i></button></span
+                ><span><b class="dot left"></b>左侧</span><span><b class="dot right"></b>右侧</span>
+              </div>
+              <div id="joints"></div>
+            </div>
+            <div class="stats">
+              <div>
+                <label
+                  >躯干倾角<button class="tip" data-guide="angles" aria-label="躯干倾角说明">
+                    <i data-i="info"></i></button></label
+                ><strong id="trunk"></strong>
+              </div>
+              <div>
+                <label
+                  >有效帧占比<button class="tip" data-guide="angles" aria-label="有效帧占比说明">
+                    <i data-i="info"></i></button></label
+                ><strong id="quality"></strong>
+              </div>
+            </div>
+          </div>
+          <div id="coach" hidden>
+            <div class="engine-bar">
+              <button id="enginePick"><i data-i="sliders-horizontal"></i> 教练设置</button>
+              <button id="enginePreview">检索预览</button>
+              <button id="runCoach">生成报告</button>
+            </div>
+            <div id="coachTools"></div>
+            <div id="originAlert" hidden></div>
+            <div id="chat"></div>
+            <form id="ask">
+              <input
+                maxlength="300"
+                id="question"
+                placeholder="向本地教练提问…"
+                aria-label="向本地教练提问"
+              /><button title="发送问题"><i data-i="arrow-up"></i></button>
+            </form>
+          </div>
+        </section>
+        <section class="card chart">
+          <div class="sectionHead">
+            <h2>关节角度曲线</h2>
+            <div class="legend">
+              <span><b class="dot left"></b>左侧</span><span><b class="dot right"></b>右侧</span>
+            </div>
+            <div class="spacer"></div>
+            <label class="picker"
+              ><select id="chartType" aria-label="切换曲线关节">
+                <option value="Knee">膝关节</option>
+                <option value="Hip">髋关节</option>
+                <option value="Elbow">肘关节</option></select
+              ><i data-i="chevron-down"></i
+            ></label>
+          </div>
+          <div id="plot">
+            <svg id="curve" role="img" aria-label="左右侧关节角度随视频时间变化"></svg>
+            <div id="hover" hidden></div>
+          </div>
+        </section>
+        <section class="card events">
+          <div class="sectionHead">
+            <h2><span id="eventsTitle">候选步态事件</span> <em id="count"></em></h2>
+            <button class="tip" data-guide="events" title="候选事件说明"><i data-i="info"></i></button>
+            <div class="spacer"></div>
+            <button class="link" id="fix"><i data-i="pencil"></i>校正</button>
+          </div>
+          <div id="events"></div>
+        </section>
+        <section class="card timing">
+          <div class="sectionHead">
+            <h2>时序指标</h2>
+            <div class="spacer"></div>
+            <button id="clock" class="link"><i data-i="sliders-horizontal"></i>设置时基</button>
+          </div>
+          <div id="timing"></div>
+        </section>
+      </section>
+      <section id="compare" hidden></section>
+      <section id="history" hidden></section>
+      <div id="error" hidden></div>
+      <footer>
+        <span> SprintAI &nbsp; / &nbsp; RTMPose-M · HALPE26</span><span id="modeHint">本机处理与保存</span>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <div class="dialogHead">
+        <h2 id="dialogTitle"></h2>
+        <button aria-label="关闭" id="close"><i data-i="x"></i></button>
+      </div>
+      <div id="dialogBody"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <div id="drop" hidden>松开以导入训练视频</div>
+    <div id="print"></div>
+  </body>
+</html>

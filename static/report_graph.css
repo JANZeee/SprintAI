@@ -1,0 +1,275 @@
+.report-graph {
+  --rg-muted: #586579;
+  --rg-grid: #dee4ec;
+  margin: 14px 0;
+  padding: 14px 16px;
+  border: 1px solid #dde3eb;
+  border-radius: 12px;
+  background: white;
+  font-size: 12px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  break-inside: avoid;
+  container-type: inline-size;
+}
+.report-graph .rg-s0 {
+  color: #df501e;
+}
+.report-graph .rg-s1 {
+  color: #2473db;
+}
+.report-graph .rg-s2 {
+  color: #087976;
+}
+.rg-head,
+.rg-legend,
+.rg-card,
+.rg-legend span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rg-head {
+  flex-wrap: wrap;
+}
+.rg-head strong {
+  font-size: 15px;
+}
+.rg-head span {
+  color: var(--rg-muted);
+  font-size: 11.5px;
+}
+.rg-head select {
+  margin-left: auto;
+  background: #f7f9fc;
+  color: #253144;
+  border: 1px solid #dbe1e9;
+  border-radius: 7px;
+  padding: 4px 7px;
+  min-height: 29px;
+  font-size: 13px;
+}
+.rg-legend {
+  margin-top: 10px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.rg-legend span {
+  gap: 5px;
+  font-weight: 600;
+}
+.rg-legend span::before {
+  content: "";
+  width: 17px;
+  border-top: 2.4px solid currentColor;
+}
+.rg-legend small {
+  font-size: 11px;
+  color: var(--rg-muted);
+  margin-left: auto;
+}
+.rg-plot {
+  position: relative;
+  height: 128px;
+  margin: 16px 25px 32px 38px;
+  font-size: 11px;
+  color: var(--rg-muted);
+}
+.rg-plot svg,
+.report-graph .rg-hit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.rg-tick {
+  position: absolute;
+  width: 100%;
+  height: 0;
+  border-top: 1px solid var(--rg-grid);
+  line-height: 0;
+  text-indent: -37px;
+}
+.rg-frame,
+.rg-unit {
+  position: absolute;
+  white-space: nowrap;
+  top: calc(100% + 7px);
+  transform: translateX(-50%);
+}
+.rg-unit {
+  left: calc(100% + 20px);
+}
+.rg-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  background: currentColor;
+  border-radius: 50%;
+  border: 1.5px solid white;
+  box-shadow: 0 0 0 1px currentColor;
+}
+.report-graph .rg-hit {
+  cursor: crosshair;
+  display: block;
+  touch-action: pan-y;
+}
+.rg-hit::before,
+.rg-hit span {
+  position: absolute;
+  pointer-events: none;
+  visibility: hidden;
+}
+.rg-hit:is(:hover, :focus-visible)::before,
+.rg-hit:is(:hover, :focus-visible) span:not(:empty) {
+  visibility: visible;
+}
+.rg-hit::before {
+  content: "";
+  left: var(--rg-cursor, 50%);
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed #4b5667;
+}
+.rg-hit span {
+  top: -32px;
+  left: clamp(72px, var(--rg-cursor, 50%), calc(100% - 90px));
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  background: #202c3f;
+  color: white;
+  font-size: 11.5px;
+  border-radius: 5px;
+}
+.rg-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 10px;
+}
+.rg-card {
+  padding: 8px 10px;
+  gap: 9px;
+  border-radius: 9px;
+  background: #f6f8fb;
+  color: #273346;
+  min-width: 0;
+  justify-content: center;
+}
+.rg-pose {
+  width: clamp(63px, 13cqw, 89px);
+  flex: none;
+}
+.rg-action {
+  color: #344155;
+  font-weight: 500;
+}
+.rg-reading {
+  font-size: 13px;
+  margin: 3px 0 0;
+}
+.rg-reading strong {
+  font-size: 16px;
+  white-space: nowrap;
+  font-weight: 650;
+}
+.rg-frames {
+  color: var(--rg-muted);
+  font-size: 11.5px;
+  word-break: keep-all;
+}
+.report-graph .rg-frames button {
+  color: #1e5fa9;
+  min-width: 25px;
+  min-height: 25px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: inherit;
+  font-weight: 600;
+}
+.report-graph .rg-frames button:hover {
+  color: #b43d11;
+}
+.rg-note {
+  margin-top: 9px;
+  font-size: 12px;
+  color: var(--rg-muted);
+}
+.report-graph.rg-compact {
+  padding: 10px 11px;
+  margin: 9px 0;
+}
+.rg-compact .rg-head strong {
+  font-size: 13px;
+}
+.rg-compact .rg-head span {
+  margin-left: auto;
+}
+.rg-compact .rg-plot {
+  height: 86px;
+}
+@container (max-width:490px) {
+  .rg-head {
+    gap: 5px;
+  }
+  .rg-head select {
+    font-size: 12px;
+  }
+  .rg-head span:not(.rg-compact *) {
+    order: 3;
+    width: 100%;
+  }
+  .rg-plot {
+    height: 103px;
+    margin-right: 22px;
+    margin-left: 32px;
+  }
+  .rg-tick {
+    text-indent: -32px;
+  }
+  .rg-legend {
+    gap: 11px;
+  }
+  .rg-reading strong {
+    font-size: 14px;
+  }
+  .rg-card {
+    justify-content: flex-start;
+    padding: 7px;
+  }
+  .rg-card .rg-frames button {
+    min-width: 20px;
+  }
+  .rg-cards {
+    gap: 5px;
+  }
+}
+@media print {
+  /* Keep the two curves distinguishable on a monochrome printer. */
+  .rg-legend span.rg-s1::before {
+    border-top-style: dashed;
+  }
+  .rg-plot path.rg-s1 {
+    stroke-dasharray: 7 4;
+  }
+  .report-graph {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    padding: 10px 12px;
+    margin: 10px 0;
+  }
+  .rg-plot {
+    height: 108px;
+  }
+  .rg-pose {
+    width: 76px;
+  }
+  .report-graph .rg-hit,
+  .rg-head select {
+    display: none;
+  }
+  .rg-card {
+    border: 1px solid #e4e8ef;
+  }
+}

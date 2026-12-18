@@ -1,0 +1,306 @@
+[
+  {
+    "id": "sugiura-sprinters-2022",
+    "title": "Injuries and Sports Medicine — Strategic Prevention Program of Hamstring Injuries in Sprinters",
+    "authors": "Yusaku Sugiura, Yuji Takazawa, Kazuhiko Yamazaki, Kazuhiko Sakuma",
+    "year": "2022",
+    "url": "https://www.intechopen.com/chapters/84322",
+    "license": "CC BY 3.0",
+    "scope": "章节节选",
+    "notes": [
+      {
+        "title": "摆动末期到着地，按同侧脚的连续画面复核",
+        "section": "3. Biomechanics of high-speed running regarding hamstring injuries",
+        "topics": [
+          "speed",
+          "hips",
+          "knees",
+          "foot",
+          "timing"
+        ],
+        "keywords": "高速跑 途中跑 摆动末期 回摆 前伸 触地 着地 膝角 髋角 小腿 支撑",
+        "text": "高速跑中，摆动末期大腿回摆、小腿前摆减速，随后进入早期支撑。侧拍时按同侧脚对齐着地前后，连续看大腿方向和膝角变化，再与本人相近速度的另一趟比较。单帧膝角无法说明肌肉激活、制动力大小或受伤风险。"
+      },
+      {
+        "title": "先复核疲劳造成的动作变化",
+        "section": "5.2.6 Muscle fatigue condition: a crucial risk factor for hamstring injuries",
+        "topics": [
+          "knees",
+          "hips",
+          "trunk",
+          "endurance"
+        ],
+        "keywords": "疲劳 后程 掉速 下沉 屈膝 躯干 骨盆 支撑 稳定 速度耐力",
+        "text": "疲劳可能改变腰骨盆控制和膝部稳定。如果后几趟支撑时屈膝增多、髋位下沉，先比对同距离、同阶段的前后两趟，记录分段时间和疲劳感。恢复后再拍相同片段，检验变化是否仍在。影像不足以判定受伤或肌力缺陷。"
+      },
+      {
+        "title": "把计时与主观疲劳放在一起判断",
+        "section": "6. Practical applications",
+        "topics": [
+          "speed",
+          "drills",
+          "timing",
+          "endurance"
+        ],
+        "keywords": "训练量 训练质量 目标时间 重复跑 休息 恢复 疲劳 计时 后程",
+        "text": "训练前明确本趟距离和计时目标，每趟记录用时与本人疲劳感。若连续未达目标且动作走样，可与教练讨论延长恢复或结束本组，再在状态恢复时复测。原章节强调个体监测，不能据此给所有运动员设置统一掉速阈值。"
+      }
+    ],
+    "file": "sugiura-sprinters-2022.txt",
+    "chunks": [
+      {
+        "section": "3. Biomechanics of high-speed running regarding hamstring injuries",
+        "text": "A complete running cycle, that is, symmetrical and linear movement [19] in a sprinter includes two main phases: the contact phase in which the foot is in contact with the ground and the swing phase in which the foot is not in contact with the ground. Two main phases can be further divided into subphases: early contact (braking), late contact (population), early swing (thigh forward), and late swing (thigh back) (Figure 2) [19, 20].\n\nIn sprinters, hamstring injuries occur during high speed running, most likely because of the hamstrings along with its complex actions. The mechanism underlying this is attributed to its feature of being a biarticular muscle [14, 21], and its double innervation [22] works very rapidly to generate a large amount of power.\n\nAs hamstrings muscles are mainly hip extensors, they work in the late swing phase of sprinting to concentrically and quickly get the thigh back [2, 4] while acting as knee flexors to eccentrically decelerate the forward swing of the lower leg [2, 4, 14]. In the early contact phase, the hamstrings apply concentric action as knee flexor and hip extensor muscles to reduce the loss in running speed, which shifts the body’s center of gravity forward smoothly [14, 23]. To maximize running speed during sprinting, the hamstrings must generate a large amount of power in these phases [2, 3, 24]."
+      },
+      {
+        "section": "3. Biomechanics of high-speed running regarding hamstring injuries",
+        "text": "From the late swing phase to the early contact phase during full-speed running, the hamstrings must rapidly switch from eccentric contractions to concentric contractions (stretch-shortening cycle) [14, 15, 16] while under the influence of the contractile activity of the quadriceps femoris muscle [25]. These actions generate high forces, which have been postulated to be related to hamstring injuries [15], are commonly seen in sprinters [26, 27].\n\nMost researchers investigating the role of the hamstring during sprint argue that the late swing phase is likely to be the point in the running cycle at which the hamstrings are most susceptible to injuries [18, 28, 29, 30, 31, 32]. A few researchers speculated that the early contact phase would be the highest risk point of sprint [4, 24]. Most of the injuries occur during the late swing and early contact phases of running."
+      },
+      {
+        "section": "5.2.6 Muscle fatigue condition: a crucial risk factor for hamstring injuries",
+        "text": "Usual training has sufficient volume and intensity to cause overload, followed by acute fatigue [19]. The yearly summation of several training programs will result in greater fatigue and subsequent supercompensation response [56]. This adaptive response will leave the participant in a healthier state than the previous state [56]. Therefore, usual sprint training for submaximal and maximal running contains several runs. Even if the program could prevent hamstring injuries during submaximal/maximal running with a sufficient volume for several runs in usual training, the incidence of hamstring injuries did not decrease (Figure 8).\n\nFatigue has an impact on muscle activation and function, including lumbopelvic control, knee stability, leg stiffness, and muscle-tendon unit energy transfer [53]. Alterations in running kinematics, such as the “Groucho position” caused by fatigue, minimize exercise efficiency while elevating force moments. Additionally, it is associated with increased stress on contractile muscle units. Theoretically, there is a risk of damage to the hamstrings [53].\n\nIn usual training, which causes muscle fatigue following several runs, the physical performance of increased strength, agility, and flexibility with prevention programs may not have positive effects on hamstring activation and function. Hamstring injury prevention program had no effect on the fatigued hamstrings, muscle groups, hip extensors, and knee flexors."
+      },
+      {
+        "section": "6. Practical applications",
+        "text": "The combination of three programs, agility, strength, and flexibility contributes well to sprinters for the prevention of muscle injuries. Moreover, the prescription should consider conditioning depending on sprinters.\n\nIn running-based training, clarifying and considering the time set for a distance are important to not only improve performance but also prevent injuries. In usual training for several runs, it is difficult to clear the set time because of fatigue caused by repeated running. At that time, “Groucho running” patterns may be observed because of poor muscle activation and function [53]. A sprinter unable to clear the time set by the coach will not achieve the training purpose. Therefore, for running-based training, sprinters should carefully monitor the running time and inform the training load so that the athletes are objectively exposed to the appropriate training volume [54].\n\nFurthermore, it is also important to subjectively consider fatigue. Coaches should check the physical condition (degree of fatigue) of the sprinters before training using a numerical value (e.g., visual analog scale) to quantify the physical condition of the sprinters (Table 4). Sprinters should measure body temperature, heart rate, and flexibility in the morning daily and translate their values into subjective physical condition on a scale of 1 (very bad) to 5 (very good). If sprinters rate themselves as a scale 1 or 2 when they experience muscle pain or tightness, then their coach can make sprinters stop training or practice training with quality and volume adjustment. Sprinters often rate themselves as scale 3 or 4. Sprinters rate themselves as 5 that is led by peaking for a match."
+      },
+      {
+        "section": "6. Practical applications",
+        "text": "Coaches, trainers, and sports doctors encourage sprinters in training cessation for objective and subjective monitoring of the degree of fatigue and to avoid the risk of injuries.\n\nRegardless of the training efficacy, the presence of risk factors makes the program unacceptable. Therefore, monitoring is necessary to ensure the efficacy of provided training without spikes in training load or any risks for hamstring injuries [54]."
+      },
+      {
+        "section": "7. Implications and future directions",
+        "text": "Future research should verify the effectiveness of this preventive program for hamstring injuries in sprinters. In addition, for more effective prevention, nonmodifiable factors such as anterior pelvic tilt, fiber-type distribution, and previous injury [62] may have been taken into consideration during program execution [6]."
+      }
+    ]
+  },
+  {
+    "id": "rodriguez-repeated-sprints-2020",
+    "title": "Respiratory Physiology — The Respiratory System during Intermittent-Sprint Work: Respiratory Muscle Work and the Critical Distribution of Oxygen",
+    "authors": "Ramón F. Rodriguez, Robert J. Aughey, François Billaut",
+    "year": "2020",
+    "url": "https://www.intechopen.com/chapters/71080",
+    "license": "CC BY 3.0",
+    "scope": "章节节选",
+    "notes": [
+      {
+        "title": "单趟速度和连续冲刺表现要分开看",
+        "section": "3. Factors influencing respiratory muscle work during repeated-sprint exercise",
+        "topics": [
+          "endurance",
+          "timing"
+        ],
+        "keywords": "重复冲刺 反复冲刺 间歇跑 跑次 疲劳 速度耐力 掉速 组间恢复",
+        "text": "短间歇反复冲刺时，首趟输出与多趟维持表现涉及不同因素。评估时分别记录首趟及后续各趟用时和休息时长。只拍一趟，无法评价重复冲刺能力。文中的间歇场景不能直接套用到百米最高速度训练。"
+      },
+      {
+        "title": "比较重复跑时保留每趟恢复记录",
+        "section": "3.2 Muscle oxygenation and repeated-sprint exercise",
+        "topics": [
+          "endurance",
+          "drills"
+        ],
+        "keywords": "重复跑 组间 间歇 恢复 磷酸肌酸 后程 反复冲刺",
+        "text": "重复冲刺间的恢复会影响后续输出。对比两组录像时，先核对前一趟强度、间隔和跑次。若休息不同，优先按相同恢复条件复测。相关研究包含非跑步实验，不能从骨架估算肌肉氧合、能量储备或个人所需恢复秒数。"
+      }
+    ],
+    "file": "rodriguez-repeated-sprints-2020.txt",
+    "chunks": [
+      {
+        "section": "3. Factors influencing respiratory muscle work during repeated-sprint exercise",
+        "text": "Repeated-sprints are characterised by brief ‘all-out’ exercise bouts of 4–15 s, separated by incomplete recovery periods of 14–30 s [29, 30]. Performance in a repeat-sprint context is therefore represented as the ability to reproduce power output after a previous bout of maximal exercise [31]. Over the course of a repeated-sprint series, there is a progressive decline in total mechanical work performed in each successive sprint. The rate of performance decline is also typically accelerated in low O2 environments [32]. Initial sprint performance is largely determined by muscular strength and power production [33], whereas the ability to resist fatigue and maintain performance is underpinned by aerobic capacity and the ability to deliver O2 to the locomotor muscles in the recovery periods between sprint recovery periods [34, 35]. Below, we outline the work load-induced physiological factors known to the work of breathing during intense intermittent exercise."
+      },
+      {
+        "section": "3.1 Metabolic determinates of repeated-sprint exercise",
+        "text": "Resting intramuscular stores of ATP are limited to ≈20–25 mmol·kg−1 of dry muscle weight, which during a sprint, can only provide energy for 1–2 s [36, 37]. As resting ATP stores become depleted, three major energy systems are responsible for ATP resynthesis. Rapid resynthesis is achieved through phosphocreatine (PCr) degradation [36]. Anaerobic glycolysis also has a large involvement in sprint metabolism [36]. Though as sprints are repeated, the relative contribution of anaerobic glycolysis towards ATP resynthesis declines [36, 37]. Conversely, aerobic metabolism has a very small role in isolated sprit performance (≈10% of total ATP production), which increases as sprints are repeated [37, 38]."
+      },
+      {
+        "section": "3.1 Metabolic determinates of repeated-sprint exercise",
+        "text": "Intramuscular PCr is especially important for the rapid resynthesis of ATP during explosive activities via the reversible PCr-creatine kinase pathway [39, 40, 41]. In the presence of the enzyme creatine kinase, adenosine diphosphate (ADP) is converted to ATP through the dephosphorylation of PCr to form creatine (Cr). It is estimated that during a single 6-s sprint, 50% of anaerobic ATP production is derived predominantly through PCr degradation [36]. The remaining anaerobic energy contribution during an isolated sprint is supported mainly by glycolysis (44%), and in minority by intramuscular ATP stores (6%). When sprints are repeated, the relative contribution of PCr to anaerobic ATP resynthesis increases. By the tenth 6-s sprint (each separated by 30 s passive rest), PCr degradation is estimated to account for 80% of the total anaerobic energy contribution [36]. However, intramuscular PCr stores are limited to ≈80 mmol·kg−1 of dry muscle weight, and after only a single 6-s sprint, stores are reduced ≈50% from baseline [36, 42]. When multiple sprints are performed, PCr depletion can be up to 75% after 5 repetitions [42], and 84% after 10 [36]. Since PCr degradation has such a large contribution to ATP resynthesis, the recovery of intramuscular stores PCr is critically important to the restoration of power output [43]."
+      },
+      {
+        "section": "3.1 Metabolic determinates of repeated-sprint exercise",
+        "text": "The capacity to recover PCr is limited in a multiple sprint series, largely constrained by the short recovery periods between sprints. The rate of PCr resynthesis follows an initial fast phase, followed by a second longer slow component [44]. After a single 6-s sprint, approximately 70% of PCr replenishment is achieved in the first 30 s of passive rest [42]. But as sprints are repeated and muscle stores are further depleted, PCr can only recover to 50% of resting stores after just five repetitions. When rest is extended post a repeat-sprint series, only 80% of PCr is recovered after 3 min [42], and 85% after 6 min of passive rest [45]. Though PCr degradation is an anaerobic process, PCr resynthesis is an aerobic process and is sensitive to O2 availability [43, 44, 46, 47]. When breathing a hypoxic gas mixture (FIO2 = 0.10), the rate of PCr resynthesis has been demonstrated to be attenuated by 23% [46]. While breathing a hyperoxic gas (FIO2 = 1.00) enhances recovery by 20% compared with normoxia, which suggests that under normal exercise conditions PCr resynthesis is limited by O2 availability [46]. Therefore, if the work of breathing is high enough to limit locomotor muscle O2 delivery, PCr resynthesis in repeated-sprint exercise may be impaired."
+      },
+      {
+        "section": "3.1 Metabolic determinates of repeated-sprint exercise",
+        "text": "The energy debt created by the rapid decrease in muscle PCr during a single sprint is met by a sizable contribution of anaerobic glycolysis to ATP resynthesis. Approximately 44% of ATP resynthesis is derived from anaerobic glycolysis during a single 6-s sprint [36]. However, the relative contribution of anaerobic metabolism declines as sprints are repeated [48]. By the tenth sprint, Gaitanos, Williams [36] estimated that glycolysis was only responsible for 16% of total anaerobic ATP production. Moreover, in four of the seven subjects, it was estimated to be zero (range 0–23.1 mmol ATP·kg−1 of dry muscle weight). Many mechanisms play a role in the relative decrease in anaerobic glycolysis during multiple-sprint work. The most likely being the progressive depletion of muscle glycogen that is associated with high-intensity activity [49]."
+      },
+      {
+        "section": "3.1 Metabolic determinates of repeated-sprint exercise",
+        "text": "The aerobic contribution to an isolated sprint is minimal since the maximal rate of ATP resynthesis is far below the requirements of maximal sprint work [39]. In an isolated sprint, aerobic metabolism is responsible for ≈10% of total energy production [37, 48]. But as sprints are repeated, the relative increase in aerobic metabolism to total ATP turnover rate rises to compensate for reduced energy supply from anaerobic pathways [38]. Following five 6-s sprints, it is estimated the aerobic energy contribution rises to ≈40% of total ATP production [48]. The remaining 60% is derived from anaerobic pathways, predominantly PCr degradation [36, 42]. Pulmonary VO2 can fluctuate between 70 and 100% of VO2max from sprint to recovery periods in the latter stages of a repeat-sprint series [50]. When no external work is being performed (i.e., passive rest) during the recovery period between sprints, the elevated VO2 above baseline is representative of lactate metabolism, removal of inorganic phosphate, and most importantly PCr resynthesis [40, 51]."
+      },
+      {
+        "section": "3.1 Metabolic determinates of repeated-sprint exercise",
+        "text": "Aerobic metabolism may have a limited role in ATP formation during multiple sprint work [38, 48], but is fundamental to PCr resynthesis between sprints. Compartment specific creatine kinase isozymes are located in the cytosol and mitochondrial intermembrane space, and are associated with either the ATP-consuming or -delivering process, respectively [40, 41]. In the PCr shuttle system, mitochondrial creatine kinase mediates the reaction between creatine and ATP formed by oxidative metabolism, to generate PCr and ADP [40]. Therefore, the rate at which the mitochondria can generate ATP through oxidative phosphorylation, will dictate PCr resynthesis. A positive correlation between aerobic fitness and maintaining repeat-sprint performance exists [31, 34, 52, 53]. It is likely that improvements in mitochondria function and content, that are associated with exercise training [54], underpin the correlation between aerobic fitness and repeated-sprint ability. Additionally, muscle O2 availability between sprint efforts likely affects mitochondrial oxidative phosphorylation, which would explain the connection between PCr resynthesis and O2 availability [43, 46]. Therefore, the ability to deliver O2 to the locomotor muscles during rest periods between sprints is critical to maintaining maximal sprint performance [35, 47]."
+      },
+      {
+        "section": "3.2 Muscle oxygenation and repeated-sprint exercise",
+        "text": "Muscle O2 availability during repeated-sprint exercise is critical for supporting PCr resynthesis, which underpins the capacity to maintain power out over a sprint series [36, 46]. Changes in local O2 balance (delivery vs. consumption) can be measured in real-time with near-infrared spectroscopy (NIRS) [55]. The NIRS technology relies on the relative transparency of biological tissue to near-infrared light (650–950 nm), and light absorption of deoxyhaemoglobin and oxyhaemoglobin [56]. The concentration of deoxyhaemoglobin ([HHb]) and oxyhaemoglobin ([O2Hb]) rises and falls, respectively, proportional to an increase in metabolic activity in the underlying tissue and display similar kinetics to pulmonary VO2 [50, 57]. The analysis is typically focused on [HHb] since it is less sensitive to fluctuations in total haemoglobin, is assumed to reflect venous [HHb] and thus muscular oxygen extraction, and because [O2Hb] is influenced by rapid blood volume and perfusion variations due to the skeletal muscle pump.\n\nBecause PCr resynthesis is achieved through oxidative processes [46, 58], the availability of muscle O2 during rest periods is critically important for metabolic recovery. In maximal voluntary isometric handgrip exercise, reoxygenation rate measured as the rate change of [O2Hb] during recovery was strongly correlated with the recovery of muscle PCr (r2 = 0.939) [47]. Therefore, factors affecting muscle reoxygenation between sprint efforts will likely affect PCr resynthesis and repeated-sprint performance."
+      },
+      {
+        "section": "3.2 Muscle oxygenation and repeated-sprint exercise",
+        "text": "Vastus lateralis reoxygenation capacity can be attenuated by performing low-intensity activity (jogging/cycling) between sprint efforts [50, 59]. By reducing O2 availability, the restoration of peak cycling power and peak running speed following periods of ‘active’ recovery is 3–7% lower compared to passive rest. The time to exhaustion is also lowered by performing ‘active’ recovery when performing 15-s sprints, repeated every 15 s (745 ± 171 s vs. 445 ± 79 s; −60%) [60]. Performing active recovery between sprints, muscle tissue reoxygenation is impaired through the constant O2 uptake supporting the metabolic requirements of the active recovery. Therefore, PCr resynthesis is likely blunted because ATP from oxidative phosphorylation is devoted directly to maintain muscle contractions, rather than towards PCr resynthesis [41, 59].\n\nThe influence of limited reoxygenation on repeated-sprint ability has also been highlighted by manipulating the FIO2. When performing ten 10-s sprints with 30 s of passive rest and inspiring a hypoxic gas mixture (FIO2 = 0.13), reoxygenation was attenuated by 11% [35]. There was a ≈ 8% reduction in total mechanical work in hypoxia compared to normoxia, and the reduction in work was strongly correlated with the attenuated muscle reoxygenation (r = 0.78; 90% confidence interval: 0.49, 0.91). Since PCr resynthesis has similar recovery kinetics to reoxygenation [47], it is likely that muscle PCr recovery was hindered by limited O2 availability. Therefore, enhancing the capacity to reoxygenation the muscle between sprints is likely to have positive benefits for repeated-sprint ability."
+      },
+      {
+        "section": "3.2 Muscle oxygenation and repeated-sprint exercise",
+        "text": "There exists a positive relationship between aerobic fitness and repeated-sprint ability, which may in part be explained by superior reoxygenation capacity [31, 34, 52, 53]. After 8 weeks of endurance training, although the initial sprint performance is typically unaffected [61] (presumably because improvements in aerobic function do not support the anaerobic nature of an isolated sprint), muscle oxygenation was reported to be 152% higher prior to the commencement of the second sprint following training. Consequently, the decrement in performance within the subsequent sprint was attenuated by 26% [61]. It is likely that by improving O2 delivery to the locomotor muscle, O2 availability for oxidative phosphorylation was enhanced, and in turn, the phosphocreatine shuttle system [39, 40]."
+      },
+      {
+        "section": "4. Conclusion",
+        "text": "The findings of our research do not support heightened inspiratory muscle work as being a limiting factor in vastus lateralis muscle oxygenation in normoxia. The intermittent nature of repeated-sprint activity is likely a key mediating factor for which O2 delivery can be maintained to both the locomotor and respiratory muscles. Moreover, reducing the relative intensity of exercise hyperpnoea through inspiratory muscle training shows limited benefits for enhancing repeated sprint ability. Inspiratory muscle work appears to play a more influential role under conditions of arterial hypoxemia. Our research showed that locomotor muscle oxygenation can be compromised through preferential O2 delivery to the respiratory muscles. It is yet to be seen if inspiratory muscle training could be of benefit to exercise under these conditions."
+      }
+    ]
+  },
+  {
+    "id": "macintosh-exercise-physiology-2024",
+    "title": "Open Textbook of Exercise Physiology — Chapters 1, 14 & 16",
+    "authors": "Brian R. MacIntosh, Anna Vainshtein, Ayesha Saleem, David Hood, Heather Carter, Nashwa Cheema, Olga Ostojic, Sobia Iqbal, Jared R. Fletcher",
+    "year": "2024",
+    "url": "https://med.libretexts.org/Bookshelves/Sports_and_Exercise/Open_Textbook_of_Exercise_Physiology_%28MacIntosh%29",
+    "license": "CC BY-NC 4.0（限非商业）",
+    "scope": "章节节选",
+    "notes": [
+      {
+        "title": "用同距离计时复测一个改变",
+        "section": "Ch. 1 · Normal distribution",
+        "topics": [
+          "feedback",
+          "timing",
+          "drills"
+        ],
+        "keywords": "对比 复测 热身 前后 计时 60米 训练效果 对照 误差",
+        "text": "教材用两种热身后的 60 米计时演示比较方法。测试一条纠错提示时，也可固定距离、起跑方式、计时和拍摄位置，分日交替两种条件，重复记录计时和目标动作。单次微小差异可能来自测量波动，不能直接判定提示有效。"
+      },
+      {
+        "title": "训练安排需要频率、时长和强度背景",
+        "section": "Ch. 14 · Introduction to the Types of Exercise Training",
+        "topics": [
+          "drills",
+          "endurance"
+        ],
+        "keywords": "训练计划 周期 训练频率 强度 训练量 百米 负荷 计划",
+        "text": "一次练习与长期训练适应是两个问题。给周训练量建议前，应先了解每周训练频率、每次时长、强度和已有训练周期。信息不全时，只安排本次可复核的技术任务，避免根据单段录像追加高强度课。"
+      },
+      {
+        "title": "按训练目标安排间歇",
+        "section": "Ch. 14 · Interval Training",
+        "topics": [
+          "drills",
+          "endurance",
+          "speed"
+        ],
+        "keywords": "间歇跑 速度耐力 高强度 组间 恢复 400米 训练质量",
+        "text": "间歇长短应配合项目、能力和目标。若想保留下一趟高速动作质量，间歇可适当延长，复测用时与动作稳定性。教材中的 400 米配速和休息时间只用于解释工作与休息的比例，不能套作个人训练处方。"
+      },
+      {
+        "title": "按短跑项目特征选择复测目标",
+        "section": "Ch. 16 · Sprint Versus Endurance Performance",
+        "topics": [
+          "speed",
+          "endurance"
+        ],
+        "keywords": "最高速度 短跑 耐力 长跑 速度 功率 专项",
+        "text": "短跑强调短时快速输出，长距离更强调持续性和经济性。做短跑技术对比时，优先核对同距离、同跑段的表现，避免把慢跑经济性指标直接设为冲刺标准。普通侧拍也无法测出肌纤维类型、代谢能力或峰值功率。"
+      }
+    ],
+    "file": "macintosh-exercise-physiology-2024.txt",
+    "chunks": [
+      {
+        "section": "Ch. 1 · Normal distribution",
+        "text": "quite often, the purpose of a given research study is to determine if there is a difference between conditions or treatments. For example, it may be of interest to know if one type of warm-up is better than another. In this case, a researcher might have a group of athletes perform a competitive event like a 60 m sprint, with each of two warm-ups. Ideally, the two warm-ups are performed in random order, and data for each test are obtained on separate days. The dependent variable of interest is the performance (measured in seconds) after each warm-up.\n\nConsider that this research has been done, and the results presented in Table 1-4 were found. The question now is: was performance different between these two trials? The inferential statistical test that is appropriate for this determination is the paired t-test. This test will tell us if the difference from one to the other of these trials is significant. Sometimes a difference between the means of two measures occurs simply due to chance. When we say the difference is significant, we are saying that we have confidence that the difference is not simply due to chance. More specifically we are saying that 95 times out of 100 trials we would likely see this difference. Factors that would make it difficult to detect a significant difference include the following:\n• There is too much variability in the measure of interest\n• The real difference is too small to detect, or does not exist\n• The number of subjects was too few to allow detection of a significant difference"
+      },
+      {
+        "section": "Ch. 14 · Introduction to the Types of Exercise Training",
+        "text": "Exercise can be classified in a number of ways. Acute exercise refers to a single bout which can either be short (i.e. seconds) or long (several hours), and can vary in intensity from being mild, as in a light jog, to supramaximal, like a 100-meter sprint at top speed. A single acute exercise bout produces physiological and metabolic changes in the working muscle that, if repeated many times, can ultimately lead to an “adaptation”. When acute exercise bouts are repeated over and over again, this is referred to as exercise training. In order for exercise training to be effective, certain training principles must be adhered to. These include:\n• the frequency of exercise per week;\n• the duration of each exercise bout in minutes;\n• the intensity of exercise, usually expressed in terms of %V̇O2max, or %max heart rate;\n• the length of the training period in weeks or months.\n\nThese training principles should be applied regardless of the type of training employed. Traditionally, three forms of training have been recognized for many years. As reviewed below, these are:\n• endurance training;\n• resistance training;\n• interval training;"
+      },
+      {
+        "section": "Ch. 14 · Interval Training",
+        "text": "This type of training has been well recognized for many years, and it has regained some popularity recently because of the adaptations that can be observed within muscle. Interval training usually entails the performance of vigorous or supramaximal intensity exercise over short intervals of time. An example of such training is repeated 400-meter sprints at a pace of 60 seconds (6.7 metres·s-1), done with a rest interval of 2 minutes between sprints. This represents a “work-to-rest” ratio of 1:2. Various work-to-rest ratios can be employed depending on the fitness of the subjects. Many, many different types of intervals can be imagined, tailored to the specificity of the sport or activity. A longer rest interval may permit a higher intensity in the next interval. During high intensity interval training, it is more likely that the rarely used Type IIx motor units within the muscle will be recruited. The fibres within these motor units adapt readily to exercise because they have a very low endurance to begin with. Not only are muscles and motor units within them heavily activated by such high intensity exercise but so are the respiratory and cardiovascular systems. High heart rates are common, and if the rest interval is short enough, the heart rate remains high even during the recovery period between bouts. This maximizes the cardiovascular benefits of such exercise. Known for its difficulty, interval training has recently seen a revival of interest from exercise physiologists who wish to minimize time spent training and maximize the benefits of high intensity exercise."
+      },
+      {
+        "section": "Ch. 16 · Sprint Versus Endurance Performance",
+        "text": "Automobiles designed for drag racing have different physical characteristics than those designed for longer duration events such as Formula 1 racing or the 24 hours of Le Mans Grand Prix. Similarly, the physical features of sprinters and endurance runners are quite different. For our purposes, a sprint event could be considered any race that is completed in less than 60 s. In sprint events, raw and maximizing the rate of energy delivery are critical. Power is defined as the rate of doing work (force∙distance∙time-1). In endurance events which last longer than 60 s (and sometimes several hours or even days!), economy of locomotion and maintenance of a steady-state at a high sustainable rate of energy delivery are more critical. It is not surprising that the physical appearance and physiological characteristics of sprint runners (see Photo 16.3) are quite different from those of endurance runners. Sprinters require large powerful muscles while endurance runners want to minimize body mass. There are also qualitative differences. For example, sprinters have a large proportion of muscle fibres that are fast-twitch while endurance runners have a greater proportion of slow-twitch muscle fibres. A detailed description of these fibre-types was presented in Chapter 4. The implications of these fibre types will be described later in this chapter."
+      },
+      {
+        "section": "Ch. 16 · Sprint Versus Endurance Performance",
+        "text": "The greatest physiological differences between a sprinter and an endurance athlete can be summarized as the difference between an athlete who relies primarily on non-aerobic energy sources and one who relies on aerobic energy sources. The sprinter needs to provide at a very high rate for a short duration of time. This can be achieved most effectively by non-aerobic metabolism: glycogenolysis, glycolysis, and PCr hydrolysis, which provide energy very rapidly. All of these processes happen within the active muscles themselves. In contrast, the endurance athlete must rely primarily on aerobic metabolism. The maximum rate that energy can be made available with aerobic metabolism is just a fraction of the rate that can be attained with non-aerobic metabolism, but aerobic metabolism can be sustained for a much longer period of time. This is why the endurance athlete has a big heart, a highly developed vascular system, and a greater relative volume of in their muscles. Another physical difference between the two athlete-types is that endurance runners have a larger surface area-to-mass ratio than sprinters. This provides an advantage in heat dissipation, as described later in this chapter. Heat dissipation is not as important for sprinters because they do not sustain their intense exercise for as long as endurance runners do and are therefore at a much lower risk of overheating."
+      }
+    ]
+  },
+  {
+    "id": "rymal-sport-psychology-2021",
+    "title": "Essentials of Exercise and Sport Psychology — Ch. 20 · Focus and Observation",
+    "authors": "Amanda M. Rymal, Christopher Hill, Jenny O",
+    "year": "2021",
+    "url": "https://med.libretexts.org/Bookshelves/Sports_and_Exercise/Essentials_of_Exercise_and_Sport_Psychology__-_An_Open_Access_Textbook_%28Zenko_and_Jones%29/20%3A_Get_Your_Head_in_the_Game_-_Examining_the_Use_of_Psychological_Skills_in_Sport",
+    "license": "CC BY 4.0",
+    "scope": "章节节选",
+    "notes": [
+      {
+        "title": "给出能在下一趟执行的提示",
+        "section": "20.1.3. Application",
+        "topics": [
+          "feedback",
+          "drills"
+        ],
+        "keywords": "口令 提示 注意力 反馈 纠错 训练 复盘 练习",
+        "text": "明确提示适用于哪一段、要留意什么。把复杂动作拆成一次能试的一点，跑完先请运动员复述当时的注意点，再看录像。如果仍难执行，简化提示后重试。这是通用注意力训练方法，录像本身无法识别运动员在想什么。"
+      },
+      {
+        "title": "把本人回放与技术示范结合",
+        "section": "20.4.5. Who Should be Observed?",
+        "topics": [
+          "feedback",
+          "timing"
+        ],
+        "keywords": "双视频 骨骼重叠 对比 示范 参照 关节时序 复盘 自我观察 模仿",
+        "text": "运动学习研究支持结合自我观察与技术示范。短跑对照时可先选本人较好的一趟，再选条件相近的示范，按同一侧着地对齐，复看关节动作先后。这里依据跨项目学习研究，骨骼轮廓差异不能直接判为技术错误。"
+      },
+      {
+        "title": "让运动员选择回放时机",
+        "section": "20.4.6. When and How to Implement Observation Techniques?",
+        "topics": [
+          "feedback"
+        ],
+        "keywords": "复盘 观看次数 反馈 观察学习 回放 视频 自主",
+        "text": "可以在练习前或趟间提供示范和本人回放，让运动员自行选择何时重看，再尝试一次，比较动作和计时。已有研究未确定统一的最佳观看时机和次数，反复播放本身不代表掌握了技术。"
+      }
+    ],
+    "file": "rymal-sport-psychology-2021.txt",
+    "chunks": [
+      {
+        "section": "20.1.3. Application",
+        "text": "Like all mental skills, in order to be able to optimally focused, athletes must train to focus on the correct cues at the correct times (Ziegler, 1994). Interestingly though, athletes rarely get explicit training on what to focus on during a sporting event. Athletes that have sport demands that are somewhat static (i.e., sports where the object is stationary before the play begins, like archery) probably have thought more about their ability to focus compared to athletes who play invasive sports (like basketball or soccer). However, for all sports, there are ways to train focus that should be considered when working with athletes."
+      },
+      {
+        "section": "20.1.3. Application",
+        "text": "Athletes often struggle with shifting their focus from one object to another (Ziegler, 1994). Shifting focus can be trained during normal practice situations. It would be useful for a coach to explicitly tell and athlete what they should focus on in a situation and when their focus should shift (Williams et al., 2015). After a simple explanation, the coach could repeatedly run an athlete through a situation where they have to shift their focus from one cue to another. The coach could give the athlete the space to fail and let them work through the process in a way that allows them to self-correct and self-regulate their behavior. If the athlete continues to struggle, the coach could work to simplify the decision, and then add complexity later on in the practice session. When an athlete successfully completes the task and clearly shifts focus, the coach could verbally encourage that behavior and the shifting of focus. After the athlete has developed the skill set to focus on the task in a practice scenario, the coach could make the scenario more difficult by making the situation more complex in a simulated competition."
+      },
+      {
+        "section": "20.1.3. Application",
+        "text": "Another important, but often overlooked detail, is talking with an athlete about what they are seeing or focusing on after a play. What a coach or mental performance consultant thinks an athlete is seeing compared to what they are actually seeing might be quite different (Williams et al., 2015). Talking with an athlete might help them filter the cues they are seeing. The athlete might be having too broad of a focus during a time when they need to be much narrower in their focus. These conversations should be commonplace for athletes who are struggling with focus during games. Knowing what someone is focusing on is the first step in either enhancing that focus, or altering that focus. Consultants or coaches could also focus on incorporating a pre-performance routine with their athletes. This routine should be developed with focus in mind. At the end of the routine, a coach would want the athlete to be completely focused on the task at hand."
+      },
+      {
+        "section": "20.1.3. Application",
+        "text": "Moving back to the motor learning literature, there has been some interesting theoretical work by Wulf and Lewthwaite (2016) who created the OPTIMAL model of motor learning. Part of their model focuses on the type of focus that most athletes or skill learners should have to optimize for skill learning and development. In basic motor learning tasks, they find that an external focus of attention is far superior to an internal focus of attention (Wulf & Lewthwaite, 2016). They posit that an external focus of attention likely decreases self-focus which allows for increased focus on the task goal. This increase focus on the task goal will lead to increases in motor performance and motor learning. The increase in external focus has beneficial effects on efficiency and accuracy in lab and field-based tests (Lewthwaite & Wulf, 2017).\n\nBeing able to focus on the right object at the right time is crucial for most sport performances. Understanding the key components of focus are crucial for understanding how and why performers make mistakes on well-learned tasks. The ability to train focus is increasing with different biofeedback and neurofeedback tools that are available on the market today. Moving forward, sport psychology researchers should continue to develop strong theoretical arguments about how focus is structured in specific sport settings and how it can be best measured."
+      },
+      {
+        "section": "20.4.5. Who Should be Observed?",
+        "text": "Should the learner observe someone else? Would it be more beneficial if it were a skilled model or an unskilled model? Or perhaps the self should be viewed, but should it be at their current skill level, at their best, or at a level that is slightly better than their current state? These are all worthwhile questions that have some evidence from the research literature to answer them! Overall, existing research demonstrates that no matter who one chooses, all models seem to be effective to some degree (Ste-Marie et al., 2012; 2020). If looking to increase skill, a skilled model would be appropriate as a skilled model provides the correct information regarding the timing of joint movements. A skilled model can also assist in the cognitive representation, providing information to guide the learner when attempting to perform skill (e.g., Frank et al., 2018). An unskilled model would also be appropriate, as an unskilled model is thought to increase the problem-solving process and thought to help with error detection and correction of mechanisms. A key feature to consider is model similarity. If an athlete perceives they are similar to a model then it is more likely they will pay attention, associate to similar timing of the joints, and thus have a greater effect on skill learning (McCullagh, et al., 2012)."
+      },
+      {
+        "section": "20.4.5. Who Should be Observed?",
+        "text": "However, no one is more similar to you than yourself. Previous research suggests that there is a greater advantage to viewing the self, as compared to viewing other models. Noteworthy is that Ste-Marie et al.’s (2020) re-examination of the AMUO suggest that it is the combination of different model types that are giving the most promising results for motor outcomes and psychological aspects (e.g., Robertson et al., 2018). Furthermore, Karlinsky & Hodges (2018) examined dyads practicing a balancing task and despite no differences between those who were paired to those whom were not, paired practice might help coaches that have limited time due to the fact that dyads practicing together can both concurrently learn a new skill by examining their teammate as a model. As such, we will not suggest one model type over the other when working with individuals acquiring a new skill, but we do suggest to use more than one model type (e.g., skilled and self-model) as a means to enhance skill acquisition and performance."
+      },
+      {
+        "section": "20.4.6. When and How to Implement Observation Techniques?",
+        "text": "According to Ste-Marie et al., (2012; 2020) the majority of research is still unclear as to whether one should show a demonstration before, during, after, or combinations thereof. However, most research that implements the observation intervention before and during has shown positive results. To date, very few research studies have compared the scheduling in order to determine which is actually more beneficial. Outside of the sport environment, research has suggested that viewing either before or during physical practice seems to be advantageous to the motor task outcome (e.g., Herbert, 2018). Furthermore, researchers are exploring the use of a self-control protocol when using observation to enhance motor skills. Here, the learner chooses how much and when they would like to view the demonstration. For the most part, evidence is still unclear as to which is best for skill acquisition: self-controlled viewings or other-controlled viewings. There is, however, a trend moving towards self-controlled viewings over experimenter-controlled viewings (e.g., Marques & Corrêa, 2016). What is interesting however, is that much of the research in this area has shown consistent findings regarding how much a learner actually needs to view a demonstration in order produce a change in behavior. Specifically, if self-controlling the frequency of viewings, the learner still benefits from the observation technique but these benefits arise from fewer viewings than compared to experimenter-controlled viewings (e.g., St. Germain et al., 2019). From a practical standpoint, coaches and practitioners are not able to be with one learner at all times to ensure they do their viewings."
+      },
+      {
+        "section": "20.4.6. When and How to Implement Observation Techniques?",
+        "text": "However, by allowing athletes to be in control of their own viewings, they may get just as much of a performance improvement in a much shorter time."
+      }
+    ]
+  }
+]

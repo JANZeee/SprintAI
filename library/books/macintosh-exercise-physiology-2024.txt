@@ -1,0 +1,60 @@
+Open Textbook of Exercise Physiology — Chapters 1, 14 & 16
+
+Brian R. MacIntosh, Anna Vainshtein, Ayesha Saleem, David Hood, Heather Carter, Nashwa Cheema, Olga Ostojic, Sobia Iqbal, Jared R. Fletcher (2024)
+
+https://med.libretexts.org/Bookshelves/Sports_and_Exercise/Open_Textbook_of_Exercise_Physiology_%28MacIntosh%29
+
+CC BY-NC 4.0（限非商业）
+
+© 2024 Authors and Editor. Open Education Alberta, adapted to the LibreTexts platform.
+https://pressbooks.openeducationalberta.ca/otep/
+https://creativecommons.org/licenses/by-nc/4.0/
+Selected paragraphs from the open textbook. SprintAI extracted English passages, normalized whitespace, converted lists to plain text and omitted figures and tables. Chinese notes are separate editorial commentary. For noncommercial use only.
+
+1.1: Chapter 1 - To Help You Learn Exercise Physiology
+https://med.libretexts.org/Bookshelves/Sports_and_Exercise/Open_Textbook_of_Exercise_Physiology_(MacIntosh)/01%3A_Introducing_this_Open_Textbook/1.01%3A_Chapter_1_-_To_Help_You_Learn_Exercise_Physiology
+This page titled 1.1: Chapter 1 - To Help You Learn Exercise Physiology was last modified on Tue, 08 Oct 2024 06:37:02 GMT and is shared under a CC BY-NC 4.0 license and was authored, remixed, and/or curated by Brian R. MacIntosh (Open Education Alberta) via source content that was edited to the style and standards of the LibreTexts platform.
+
+3.3: Chapter 14 - Molecular Basis of Exercise Training Adaptations in Skeletal Muscle
+https://med.libretexts.org/Bookshelves/Sports_and_Exercise/Open_Textbook_of_Exercise_Physiology_(MacIntosh)/03%3A_Integration_of_Exercise_Physiology/3.03%3A_Chapter_14_-_Molecular_Basis_of_Exercise_Training_Adaptations_in_Skeletal_Muscle
+This page titled 3.3: Chapter 14 - Molecular Basis of Exercise Training Adaptations in Skeletal Muscle was last modified on Tue, 08 Oct 2024 06:47:50 GMT and is shared under a CC BY-NC 4.0 license and was authored, remixed, and/or curated by David Hood, Nashwa Cheema, Ayesha Saleem, Heather Carter, Anna Vainshtein, Olga Ostojic, Sobia Iqbal, & Sobia Iqbal (Open Education Alberta) via source content that was edited to the style and standards of the LibreTexts platform.
+
+3.5: Chapter 16 - Physiological Determinants of Athletic Performance
+https://med.libretexts.org/Bookshelves/Sports_and_Exercise/Open_Textbook_of_Exercise_Physiology_(MacIntosh)/03%3A_Integration_of_Exercise_Physiology/3.05%3A_Chapter_16_-_Physiological_Determinants_of_Athletic_Performance
+This page titled 3.5: Chapter 16 - Physiological Determinants of Athletic Performance was last modified on Tue, 08 Oct 2024 06:50:08 GMT and is shared under a CC BY-NC 4.0 license and was authored, remixed, and/or curated by Brian R MacIntosh & Jared R Fletcher (Open Education Alberta) via source content that was edited to the style and standards of the LibreTexts platform.
+
+
+Ch. 1 · Normal distribution
+
+quite often, the purpose of a given research study is to determine if there is a difference between conditions or treatments. For example, it may be of interest to know if one type of warm-up is better than another. In this case, a researcher might have a group of athletes perform a competitive event like a 60 m sprint, with each of two warm-ups. Ideally, the two warm-ups are performed in random order, and data for each test are obtained on separate days. The dependent variable of interest is the performance (measured in seconds) after each warm-up.
+
+Consider that this research has been done, and the results presented in Table 1-4 were found. The question now is: was performance different between these two trials? The inferential statistical test that is appropriate for this determination is the paired t-test. This test will tell us if the difference from one to the other of these trials is significant. Sometimes a difference between the means of two measures occurs simply due to chance. When we say the difference is significant, we are saying that we have confidence that the difference is not simply due to chance. More specifically we are saying that 95 times out of 100 trials we would likely see this difference. Factors that would make it difficult to detect a significant difference include the following:
+• There is too much variability in the measure of interest
+• The real difference is too small to detect, or does not exist
+• The number of subjects was too few to allow detection of a significant difference
+
+
+Ch. 14 · Introduction to the Types of Exercise Training
+
+Exercise can be classified in a number of ways. Acute exercise refers to a single bout which can either be short (i.e. seconds) or long (several hours), and can vary in intensity from being mild, as in a light jog, to supramaximal, like a 100-meter sprint at top speed. A single acute exercise bout produces physiological and metabolic changes in the working muscle that, if repeated many times, can ultimately lead to an “adaptation”. When acute exercise bouts are repeated over and over again, this is referred to as exercise training. In order for exercise training to be effective, certain training principles must be adhered to. These include:
+• the frequency of exercise per week;
+• the duration of each exercise bout in minutes;
+• the intensity of exercise, usually expressed in terms of %V̇O2max, or %max heart rate;
+• the length of the training period in weeks or months.
+
+These training principles should be applied regardless of the type of training employed. Traditionally, three forms of training have been recognized for many years. As reviewed below, these are:
+• endurance training;
+• resistance training;
+• interval training;
+
+
+Ch. 14 · Interval Training
+
+This type of training has been well recognized for many years, and it has regained some popularity recently because of the adaptations that can be observed within muscle. Interval training usually entails the performance of vigorous or supramaximal intensity exercise over short intervals of time. An example of such training is repeated 400-meter sprints at a pace of 60 seconds (6.7 metres·s-1), done with a rest interval of 2 minutes between sprints. This represents a “work-to-rest” ratio of 1:2. Various work-to-rest ratios can be employed depending on the fitness of the subjects. Many, many different types of intervals can be imagined, tailored to the specificity of the sport or activity. A longer rest interval may permit a higher intensity in the next interval. During high intensity interval training, it is more likely that the rarely used Type IIx motor units within the muscle will be recruited. The fibres within these motor units adapt readily to exercise because they have a very low endurance to begin with. Not only are muscles and motor units within them heavily activated by such high intensity exercise but so are the respiratory and cardiovascular systems. High heart rates are common, and if the rest interval is short enough, the heart rate remains high even during the recovery period between bouts. This maximizes the cardiovascular benefits of such exercise. Known for its difficulty, interval training has recently seen a revival of interest from exercise physiologists who wish to minimize time spent training and maximize the benefits of high intensity exercise.
+
+
+Ch. 16 · Sprint Versus Endurance Performance
+
+Automobiles designed for drag racing have different physical characteristics than those designed for longer duration events such as Formula 1 racing or the 24 hours of Le Mans Grand Prix. Similarly, the physical features of sprinters and endurance runners are quite different. For our purposes, a sprint event could be considered any race that is completed in less than 60 s. In sprint events, raw and maximizing the rate of energy delivery are critical. Power is defined as the rate of doing work (force∙distance∙time-1). In endurance events which last longer than 60 s (and sometimes several hours or even days!), economy of locomotion and maintenance of a steady-state at a high sustainable rate of energy delivery are more critical. It is not surprising that the physical appearance and physiological characteristics of sprint runners (see Photo 16.3) are quite different from those of endurance runners. Sprinters require large powerful muscles while endurance runners want to minimize body mass. There are also qualitative differences. For example, sprinters have a large proportion of muscle fibres that are fast-twitch while endurance runners have a greater proportion of slow-twitch muscle fibres. A detailed description of these fibre-types was presented in Chapter 4. The implications of these fibre types will be described later in this chapter.
+
+The greatest physiological differences between a sprinter and an endurance athlete can be summarized as the difference between an athlete who relies primarily on non-aerobic energy sources and one who relies on aerobic energy sources. The sprinter needs to provide at a very high rate for a short duration of time. This can be achieved most effectively by non-aerobic metabolism: glycogenolysis, glycolysis, and PCr hydrolysis, which provide energy very rapidly. All of these processes happen within the active muscles themselves. In contrast, the endurance athlete must rely primarily on aerobic metabolism. The maximum rate that energy can be made available with aerobic metabolism is just a fraction of the rate that can be attained with non-aerobic metabolism, but aerobic metabolism can be sustained for a much longer period of time. This is why the endurance athlete has a big heart, a highly developed vascular system, and a greater relative volume of in their muscles. Another physical difference between the two athlete-types is that endurance runners have a larger surface area-to-mass ratio than sprinters. This provides an advantage in heat dissipation, as described later in this chapter. Heat dissipation is not as important for sprinters because they do not sustain their intense exercise for as long as endurance runners do and are therefore at a much lower risk of overheating.
