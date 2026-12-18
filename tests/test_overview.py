@@ -17,11 +17,28 @@ from test_evidence import sample
 import app
 import live_papers
 import overview
+import whole_run
 
 _REPLY = {
-    "headline": "先别急着改变抬腿高度。",
+    "headline": "换腿时把上身带稳，手臂顺着脚步摆。",
     "watch": "左脚刚离地时，暂停看右大腿和上身。",
-    "next": "下趟照常跑，从侧面再拍一遍。",
+    "next": "脚落下，手顺势摆过腰。",
+    "priority": "hips",
+    "hips": {
+        "observation": "脚离地时，两条大腿先后往前摆。",
+        "cue": "大腿自然往前送，膝盖不必刻意拔高。",
+    },
+    "foot": {"observation": "脚刚落地时，脚踝在髋前。", "cue": "脚往下落，不朝前伸着够跑道。"},
+    "trunk": {
+        "observation": "刚落地时，上身和竖直线的夹角很小。",
+        "cue": "眼睛看向跑道前方，让肩自然放松。",
+    },
+    "elbows": {"observation": "左脚支撑时左肘有开合。", "cue": "让手臂随步子前后摆，不要锁住肘。"},
+    "drill": {
+        "name": "交替抬腿走",
+        "how": "从自然走开始，左右交替提膝再顺势放下，过渡到轻松跑。",
+        "check": "同一段侧拍，对比另一只脚离地时大腿能否顺畅向前摆。",
+    },
 }
 _JPEG = b"\xff\xd8synthetic-only\xff\xd9"
 _SOURCE = {
@@ -233,6 +250,59 @@ class OverviewTests(unittest.TestCase):
         self.assertEqual(self.record.read_bytes(), before)
         self.cloud.assert_called_once()
         self.local.assert_called_once()
+
+    def test_multiple_topics_share_one_call_and_fixed_measurements(self):
+        self.request(provider="openai", vision=True)
+        out = self.finish()
+        self.assertEqual(out["priority"], "hips")
+        self.assertEqual(out["drill"], _REPLY["drill"])
+        self.assertEqual(out["frames"], out["dimensions"]["hips"]["frames"])
+        self.assertEqual([a["topic"] for a in out["areas"]], list(whole_run.NAMES))
+        for a in out["areas"]:
+            self.assertEqual(a["frames"], out["dimensions"][a["topic"]]["frames"])
+            self.assertTrue(a["fact"])
+        self.cloud.assert_called_once()
+        _, system, data, schema = self.cloud.call_args.args
+        self.assertNotIn("只讲本次选定的一个动作", system)
+        self.assertNotIn("本次能确定的事", data)
+        self.assertEqual(set(data["四项证据"]), set(whole_run.NAMES))
+        self.assertIn("落脚位置", str(data))
+        self.assertIn("drill", schema["required"])
+        self.assertNotIn("frames", str(schema))
+        self.assertTrue(out["imageSent"])
+        self.assertEqual(len(out["sources"]), 1)
+
+    def test_limited_arm_visibility_excludes_assessment_and_priority(self):
+        r, _ = overview.local_review(self.run_data)
+        r["dimensions"]["elbows"].update(reliable=False, frames=[])
+        props = whole_run.schema(r["dimensions"])["properties"]
+        self.assertNotIn("elbows", props)
+        self.assertNotIn("elbows", props["priority"]["enum"])
+        obj = {k: v for k, v in _REPLY.items() if k != "elbows"}
+        valid = whole_run.validate(obj, r)
+        self.assertFalse(valid["areas"][0]["reliable"])
+        self.assertEqual(valid["areas"][0]["frames"], [])
+        with self.assertRaises(ValueError):
+            whole_run.validate(dict(obj, priority="elbows"), r)
+
+    def test_no_false_coaching_or_unanchored_jumps(self):
+        r, _ = overview.local_review(self.run_data)
+        for change in (
+            {"foot": dict(_REPLY["foot"], observation="你的脚明显刹车。")},
+            {"next": "照着第⑱帧的动作跑。"},
+            {"next": _REPLY["headline"]},
+            {"watch": "暂停在左脚刚离地前后，看左肘和左手腕的距离变化。"},
+            {"watch": "看手腕与肘的距离。"},
+            {"next": "落脚用力扒地。"},
+            {"elbows": dict(_REPLY["elbows"], frames=[999])},
+            {"trunk": dict(_REPLY["trunk"], observation="你落地就塌腰。")},
+            {"priority": "knees"},
+            {"drill": dict(_REPLY["drill"], how="多拍几遍再看。")},
+            {"drill": dict(_REPLY["drill"], how="全力冲三十米。")},
+            {"drill": dict(_REPLY["drill"], check="祝你跑得更好。")},
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                whole_run.validate(dict(_REPLY, **change), r)
 
     def test_explicit_cloud_text_only_then_opt_in_images(self):
         self.request(provider="openai")

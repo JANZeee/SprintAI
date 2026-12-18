@@ -451,3 +451,286 @@
     content: "";
   }
 }
+
+/* A short read in the coach panel, with the same cues and anchors in the sheet. */
+#firstReview,
+.review-drill,
+.review-quick {
+  overflow-wrap: anywhere;
+}
+.review-drill,
+.review-quick {
+  font-size: 13px;
+}
+.review-quick-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin: 9px 0;
+}
+.review-quick {
+  border: 1px solid #dce4ee;
+  border-radius: 7px;
+  padding: 5px 8px;
+}
+.review-quick[open] {
+  grid-column: 1 / -1;
+}
+.review-quick summary,
+.review-drill summary,
+.review-area summary {
+  cursor: pointer;
+  font-weight: 550;
+  color: #284c78;
+}
+.review-quick[open] summary,
+.review-area details[open] summary {
+  margin-bottom: 5px;
+}
+.review-priority,
+.review-uncertain {
+  display: inline-block;
+  vertical-align: middle;
+  font-weight: 550;
+  font-size: 11px;
+  padding: 1px 6px;
+  margin-left: 6px;
+  border-radius: 5px;
+  background: #ffe6d8;
+  color: #a03710;
+}
+.review-uncertain {
+  color: #62512e;
+  background: #fff1cc;
+}
+.review-drill {
+  margin: 14px 0 10px;
+  background: #eef5fc;
+  padding: 13px 16px;
+  border-radius: 10px;
+}
+#firstReview .review-drill {
+  padding: 7px 10px;
+  margin: 9px 0;
+}
+.review-drill b,
+.review-drill .review-tip b {
+  color: #245482;
+}
+.review-drill summary b,
+.review-drill h3 b,
+.review-cue b {
+  margin-right: 10px;
+}
+.review-drill .review-tip:last-child {
+  margin-bottom: 0;
+}
+#firstReview .review-drill .review-tip b {
+  min-width: 4em;
+}
+.review-areas {
+  margin: 17px 0;
+  border-bottom: 1px solid #dce4ee;
+}
+.review-area {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  padding: 14px 12px;
+  gap: 10px;
+  border-top: 1px solid #dce4ee;
+}
+.review-area.is-primary {
+  background: #fff7f1;
+  border-top: 2px solid #e75321;
+}
+.review-area small {
+  color: #53667e;
+  font-size: 11px;
+}
+.review-cue {
+  margin-top: 4px;
+  color: #23527b;
+}
+.review-area .review-links,
+.review-area details {
+  margin-top: 7px;
+}
+.review-area details {
+  color: #566477;
+  font-size: 12.5px;
+}
+.review-area details div + div {
+  margin-top: 6px;
+}
+.review-curve {
+  scroll-margin-top: 76px;
+  margin-top: 16px;
+}
+.review-curve .rg-head select {
+  display: none;
+}
+.review-curve [aria-pressed="true"] {
+  color: white;
+  background: #255587;
+  border-color: #255587;
+}
+.review-complete .review-pair {
+  max-width: calc(var(--columns) * 185px);
+  margin-top: 8px;
+}
+.review-complete .review-pair figcaption {
+  flex-wrap: wrap;
+  gap: 3px;
+}
+@media screen and (max-width: 610px) {
+  .review-area {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 8px;
+    gap: 0;
+    font-size: 13px;
+  }
+  .review-complete .review-links button,
+  .review-complete .review-pair button,
+  .review-area summary {
+    min-height: 32px;
+  }
+  .review-area summary {
+    line-height: 32px;
+  }
+  .review-drill {
+    padding: 10px;
+  }
+  .review-curve .rg-reading strong {
+    white-space: normal;
+  }
+  .review-curve .rg-frame:nth-of-type(even) {
+    display: none;
+  }
+}
+@media print {
+  /* Only the evidence section starts a new page. Avoid a trailing page break. */
+  #print .review-evidence {
+    break-before: page;
+    page-break-before: always;
+  }
+  #print .review-complete {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  #print .review-complete h1 {
+    margin: 15px 0 12px;
+    font-size: 20px;
+  }
+  #print .review-complete .review-meta span:nth-child(2):not(:last-child) {
+    max-width: 80mm;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  #print .review-area {
+    padding: 14px 12px;
+    grid-template-columns: 134px minmax(0, 1fr);
+  }
+  #print .review-area,
+  #print .review-drill,
+  #print .review-pair {
+    break-inside: avoid;
+  }
+  #print .review-metric {
+    color: #526378;
+    margin-top: 6px;
+    line-height: 1.5;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  #print .review-area small {
+    word-break: keep-all;
+    font-size: 11.5px;
+  }
+  #print .review-area h3 {
+    font-size: 15px;
+    margin: 0 0 3px;
+  }
+  #print .review-complete .review-pair {
+    width: 100%;
+    max-width: calc(var(--columns) * 42mm);
+    margin: 6px auto 10px;
+  }
+  #print .review-curve {
+    margin: 10px 0;
+  }
+  #print .review-complete .review-stats {
+    margin: 10px 0;
+  }
+  #print .review-complete .rg-plot {
+    height: 110px;
+  }
+  #print .review-cites {
+    border-top: 1px solid #cdd6df;
+    margin-top: 12px;
+    padding-top: 9px;
+  }
+}
+.arm-sequence {
+  color: #273e5c;
+  font-weight: 600;
+  font-size: 13px;
+  break-inside: avoid;
+}
+.arm-sequence > div > span {
+  font-weight: 400;
+  font-size: 12px;
+  color: #53667e;
+}
+.arm-sequence section {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.arm-sequence section > div {
+  flex: 1 1 265px;
+  display: grid;
+  grid-template-columns: 32px repeat(3, 1fr);
+  align-items: center;
+  gap: 3px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  text-align: center;
+  padding: 7px;
+}
+.arm-sequence section span,
+.arm-sequence button {
+  display: grid;
+  justify-items: center;
+  font-size: 11px;
+  color: #385474;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.arm-sequence button:hover {
+  background: #e0edff;
+  border-radius: 6px;
+}
+.arm-sequence svg {
+  width: 100%;
+  max-width: 96px;
+  display: block;
+}
+@media print {
+  #print .arm-sequence {
+    font-size: 12px;
+  }
+  #print .arm-sequence svg {
+    max-width: 78px;
+  }
+  #print .arm-sequence section > div {
+    padding: 5px;
+  }
+  #print .review-complete .review-areas {
+    margin-bottom: 12px;
+  }
+  #print .review-complete .review-tip {
+    line-height: 1.55;
+  }
+}

@@ -20,6 +20,7 @@ import phase_readings
 import split_metrics
 import trackside
 import visual_evidence
+import whole_run
 
 
 class Options(BaseModel):
@@ -44,7 +45,7 @@ class Request(Options):
     refresh: bool = False
 
 
-def materials(stage, topic):
+def materials(stage, topic, *, practice=False):
     if topic == "overview":
         return []
     cue = {
@@ -56,7 +57,14 @@ def materials(stage, topic):
         "trunk": "上身姿势",
         "elbows": "摆臂配合",
     }.get(topic, "")
-    candidates = advanced._motor_refs(cue, topic, stage, False)
+    if practice:
+        cue = {
+            "elbows": "放松摆臂练习",
+            "foot": "落脚与高抬腿走练习",
+            "hips": "大腿换腿节奏练习",
+            "trunk": "跑动中保持上身姿势",
+        }.get(topic, cue)
+    candidates = advanced._motor_refs(cue, topic, stage, practice)
     out = []
     for ref in candidates:
         if ref.get("docId") and ref.get("id") not in {n["id"] for n in out}:
@@ -68,7 +76,38 @@ def materials(stage, topic):
                 }
                 | {"excerpt": note.get("takeaway", ref["text"][:120]), "check": note.get("check", "")}
             )
-    return out[:2]
+    return out[: 3 if practice else 2]
+
+
+def review_sources(stage, report):
+    metrics = report.get("dimensions")
+    if not metrics:
+        return materials(stage, report["topic"])
+    # Each movement gets an independent lookup. A single retrieval failure
+    # should not suppress other topics or block the local preview.
+    primary = []
+    optional = []
+    for topic in whole_run.usable(metrics):
+        try:
+            refs = materials(stage, topic)
+        except Exception:
+            refs = []
+        try:
+            practice = materials(stage, topic, practice=True)
+        except Exception:
+            practice = []
+        for ref in (refs or practice)[:1]:
+            primary.append({**ref, "topic": topic})
+        for ref in reversed(practice):
+            if ref["id"] not in {r["id"] for r in primary} and any(
+                word in ref.get("title", "") for word in ("练", "摆臂", "回摆", "换腿")
+            ):
+                optional.append({**ref, "topic": topic})
+                break
+    unique = {}
+    for row in primary + optional:
+        unique.setdefault(row["id"], row)
+    return list(unique.values())[:6]
 
 
 def inputs(report, *, with_image=False):
@@ -82,6 +121,22 @@ def inputs(report, *, with_image=False):
         "按同一步检查": report["curves"],
         "本机资料": [r["excerpt"] + r.get("check", "") for r in report["sources"]],
     }
+    if report.get("dimensions"):
+        # Give the model equal access to all four observations. Do not prime it
+        # with the one-topic preview that was useful while the worker queued.
+        for key in ("观测", "本次能确定的事", "观察边界"):
+            data.pop(key)
+        data["跑段"] = report["facts"].get("跑段", "未标注")
+        data["标记"] = report["facts"].get("标记", "")
+        data["四项证据"] = whole_run.readings(report["dimensions"])
+        data["本机资料"] = [
+            {
+                "项目": whole_run.NAMES.get(r.get("topic"), "通用"),
+                "要点": r["excerpt"],
+                "练习或复核": r.get("check", ""),
+            }
+            for r in report["sources"]
+        ]
     if report.get("papers"):
         data["联网论文摘要摘录（仅作参考）"] = [p["excerpt"] for p in report["papers"]]
     if with_image:
@@ -98,6 +153,13 @@ def local_inputs(report):
         s = re.sub(r"第[0-9/和、→至]+帧", "", s)
         return re.sub(r"只差一帧", "差不多", s)
 
+    if report.get("dimensions"):
+        for info in evidence["四项证据"].values():
+            for field in ["同阶段读数", "连续画面测量"]:
+                if field in info:
+                    info[field] = without_frames(info[field])
+        evidence["按同一步检查"] = {k: without_frames(v) for k, v in report["curves"].items()}
+        return evidence
     evidence["本次能确定的事"] = without_frames(report["headline"])
     evidence["观测"] = {
         k: without_frames(v) if isinstance(v, str) else v for k, v in report["facts"].items()
@@ -123,13 +185,18 @@ def infer(report, options, jpeg):
         )
     if provider == "rule":
         return
-    system = trackside.SYSTEM
-    spec = trackside.schema()
+    metrics = report.get("dimensions")
+    system = whole_run.SYSTEM if metrics else trackside.SYSTEM
+    spec = whole_run.schema(metrics) if metrics else trackside.schema()
     if provider == "openai":
         if options.vision and not jpeg:
             report["notes"].append("原片关键帧不足，本次只用文字读数。")
         if options.vision and jpeg:
-            system += "\n先看上排鞋底是否真的落地或离地，再查下排骨架有没有错位。看不清就直接说要复核鞋底。不要猜测身份、年龄或健康状况。"
+            system += (
+                whole_run.VISION
+                if metrics
+                else "\n先看上排鞋底是否真的落地或离地，再查下排骨架有没有错位。看不清就直接说要复核鞋底。不要猜测身份、年龄或健康状况。"
+            )
         model = options.model
         # Provider-specific grammars vary. Validate length and safety again locally.
         for value in spec["properties"].values():
@@ -152,7 +219,11 @@ def infer(report, options, jpeg):
                 "stream": False,
                 "think": False,
                 "format": spec,
-                "options": {"temperature": 0.1, "num_ctx": 4096, "num_predict": 250},
+                "options": {
+                    "temperature": 0.1,
+                    "num_ctx": 8192 if metrics else 4096,
+                    "num_predict": 850 if metrics else 250,
+                },
                 "messages": [
                     {"role": "system", "content": system},
                     {"role": "user", "content": json.dumps(local_inputs(report), ensure_ascii=False)},
@@ -160,7 +231,7 @@ def infer(report, options, jpeg):
             },
         )
         obj = json.loads(response["message"]["content"])
-    words = trackside.validate(obj, report)
+    words = whole_run.validate(obj, report) if metrics else trackside.validate(obj, report)
     report.update(words, method=provider, model=model)
 
 
@@ -176,6 +247,7 @@ def local_review(run, split=None):
         curves.pop("hips" if topic == "hipContact" else "hipContact")
     report = {
         **base,
+        "dimensions": whole_run.measure(run, signals) if topic != "overview" else {},
         "revision": run["revision"],
         "state": "working",
         "method": "rule",
@@ -285,7 +357,7 @@ class ReviewStore:
                 self._publish(run, report, finish=True)
                 return
             try:
-                report["sources"] = materials(run["stage"], report["topic"])
+                report["sources"] = review_sources(run["stage"], report)
             except Exception:
                 report["notes"].append("本地资料暂时不可用。")
             report["phase"] = "正在查论文" if options.online else "教练正在看动作"
