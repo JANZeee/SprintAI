@@ -19,32 +19,65 @@ const reports = (() => {
         x.method === (m.method === "llama" ? "openai" : "llama") &&
         question(x) === question(m) &&
         (x.topic === m.topic || (hip(x) && hip(m))) &&
-        (!/当前|这一帧/.test(question(m)) || x.frames[0] === m.frames[0]) &&
+        (!(m.topic === "current" || /当前|这一帧/.test(question(m))) ||
+          (Number.isInteger(m.frames?.[0]) && x.frames?.[0] === m.frames[0])) &&
         JSON.stringify(guidance.storedSplit(x, d)) === JSON.stringify(guidance.storedSplit(m, d)),
     );
     return alt < 0 ? [] : m.method === "llama" ? [alt, ix] : [ix, alt];
   }
-  function main(m) {
-    // Never infer a need for practice from bilateral differences alone.
-    const v = parse(m),
-      requested = /怎么练|练习|如何练|训练|改进|纠错|纠正|怎么改|改善/.test(question(m));
-    const uncertain = /证据不足|不足以|不足以判断|先不用|先不改|先别|不能确定|不能判断|无法判断|还不能/.test(
-      v.教练解读 || "",
+  const keyOf = (s) =>
+    s
+      .normalize("NFKC")
+      .replace(/\s+/gu, "")
+      .replace(/[。!?.]+$/gu, "");
+  // Split only on sentence endings. Numbers and the conditions of a drill must stay intact.
+  function advice(m) {
+    const v = parse(m);
+    const seen = new Set([keyOf(question(m))]);
+    const rows = [];
+    function add(label, text) {
+      if (!text) return;
+      const clean = plain(text.split(coachBrief.mark)[0]).trim();
+      for (const sentence of clean.match(/[^。！？!?]+[。！？!?]*/gu) || []) {
+        const value = sentence.trim();
+        const id = keyOf(value.replace(/^(?:问题|提问|你问的是|你问)[：:\s]*/u, ""));
+        if (!id || seen.has(id)) continue;
+        seen.add(id);
+        rows.push({ label, value, id });
+      }
+    }
+    const lead = v.先确认阶段 || v.教练解读 || v.限制 || v.判断范围;
+    add("", lead);
+    add("回看", v.回看 || v.先复核 || v.下次训练 || (!v.练习示例 && v.复测));
+    // A left/right difference alone is never a reason to prescribe a drill.
+    const requested = /怎么练|练习|如何练|训练|改进|纠错|纠正|怎么改|改善/.test(question(m));
+    const uncertain = /证据不足|不足以|先不用|先不改|先别|不能确定|不能判断|无法判断|还不能|看不出/.test(
+      lead || "",
     );
-    const practice = requested && !uncertain && v.练习示例;
-    const lines = [
-      [
-        v.教练解读 ? "先看" : "回看",
-        v.教练解读 || v.回看 || v.本次动作 || v.证据检查 || v.动捕读数 || v.测量范围,
-      ],
-      [v.教练解读 ? "回看" : "试试", v.教练解读 ? v.回看 : practice || v.纠错尝试],
-      ["试试", v.教练解读 && practice],
-      ["复测", practice && v.复测],
-    ].filter((x) => x[1]);
-    return lines
+    if (requested && !uncertain && v.练习示例) {
+      add("何时调整", v.纠错尝试);
+      add("试试", v.练习示例);
+      add("口令", v.提示语);
+      add("复测", v.复测);
+    }
+    add("读数", v.动捕读数 || v.本次动作 || v.证据检查 || v.测量范围);
+    if (!rows.length) add("", "这条记录没有可核对的结论，请重新分析。");
+    return rows;
+  }
+  function lines(rows) {
+    // Keep sentences from a single field together.
+    const out = [];
+    for (const { label, value } of rows) {
+      if (out.at(-1)?.label === label) out.at(-1).value += value;
+      else out.push({ label, value });
+    }
+    return out;
+  }
+  function tips(rows) {
+    return rows
       .map(
-        ([key, line], i) =>
-          `<div class="tip-line${i ? "" : " lead"}">${i ? `<b>${key}</b>` : ""}<span>${esc(plain(line))}</span></div>`,
+        ({ label, value }, i) =>
+          `<div class="tip-line${i ? "" : " lead"}">${i && label ? `<b>${label}</b>` : ""}<span>${esc(value)}</span></div>`,
       )
       .join("");
   }
@@ -55,7 +88,7 @@ const reports = (() => {
     if (suspect)
       return `<div class="plan">${head}<div class="muted">这条记录来自导出视频，请用原片复核。</div></div>`;
     const links = frameLinks({ frames: (m.primaryFrames || m.frames || []).slice(0, 2) });
-    return `<div class="plan brief-card">${head}${main(m)}
+    return `<div class="plan brief-card">${head}${tips(lines(advice(m)).slice(0, 2))}
     <div class="brief-jumps">${links}</div>
     ${p.length ? `<button class="pair-action" data-pair="${ix}">${icon("columns-2")} 对照 GPT 和 Qwen4</button>` : ""}
     ${ix === d.messages.length - 1 && m.frames?.length && d.angles.length < 2500 ? reportGraph(d, m, { compact: true }) : ""}
@@ -64,11 +97,8 @@ const reports = (() => {
   function history(m, i) {
     const type = guidance.classify(question(m));
     if (m.kind === "chat") return guidance.bubble(question(m), m.answer);
-    if (["greeting", "help", "thanks", "other"].includes(type))
-      return (
-        guidance.bubble(question(m), guidance.localAnswer(question(m), d)) +
-        `<details class="old-answer"><summary>历史答复偏题，已折叠</summary><div>${esc(m.answer)}</div></details>`
-      );
+    if (["greeting", "help", "thanks", "other", "follow"].includes(type))
+      return guidance.bubble(question(m), guidance.localAnswer(question(m), d));
     return (
       `<div class="q">${esc(question(m))}</div>` +
       (m.kind === "plan"
@@ -90,62 +120,146 @@ const reports = (() => {
     ];
     const gaps = guidance.gaps(run);
     return `<div class="report-stats">${cells.map(([k, val]) => `<div>${k}<strong>${val}</strong></div>`).join("")}</div>
-      <div class="stat-note">${!times ? "未确认拍摄帧率，不能换算真实时间。" : "支撑和腾空列出有效间隔的中位数。"}${gaps.length ? "相邻落脚间隔 " + gaps.join("、") + " 帧，标记需核对。" : ""}${speed ? esc(guidance.speedText(speed)) : ""}</div>`;
+      <div class="stat-note">${!times ? "未确认拍摄帧率，不能换算真实时间。" : "支撑和腾空列出有效间隔的中位数。"}${gaps.length ? "相邻落脚间隔 " + gaps.join("、") + " 帧，标记需核对。" : ""}${speed ? esc(guidance.speedText(speed).split("。")[0]) + "。" : ""}</div>`;
   }
-  function originals(ms) {
-    return ms
-      .map((m) => {
-        const lines = [esc(m.answer)];
-        const extra = m.inputs
-          ? Object.entries(m.inputs)
-              .map(
-                ([k, value]) =>
-                  `<b>${esc(k)}</b>　${esc(typeof value === "object" ? Object.values(value).join("\n") : value)}`,
-              )
-              .join("\n")
-          : m.question.split(coachBrief.mark)[1] || "";
-        return `<details class="raw-answer"><summary>${esc(provider(m))} · 完整答复与读数</summary><div>${lines.join("\n")}</div>${extra ? `<h4>本次分析输入</h4><div>${m.inputs ? extra : esc(extra)}</div>` : ""}</details>`;
-      })
-      .join("");
-  }
-  function body(run, ms, print) {
+  const titles = {
+    current: "定格画面",
+    compare: "两次跑姿对照",
+    capture: "下次拍摄方法",
+    overview: "这趟跑的重点",
+    study: "训练参考",
+    hips: "离地时换腿",
+    hipContact: "落地时换腿",
+    knees: "落地后的屈膝",
+    trunk: "上身姿势",
+  };
+  function report(run, ms) {
     const m = ms[0],
-      dual = ms.length === 2;
-    const refs = Array.from(new Map(ms.flatMap((x) => (x.sources || []).map((r) => [r.id, r]))).values());
-    const title = question(m);
-    const compareHip = dual && hip(m) && m.topic !== ms[1].topic;
-    const chart = compareHip ? ms.find((elt) => elt.topic === "hips") : m;
-    const banner = guidance.isCopy(run)
-      ? "这段视频可能已叠加骨架。请换成无画线原片，暂不依据本页调整动作。"
+      copy = guidance.isCopy(run);
+    const dualHip = ms.length === 2 && hip(m) && m.topic !== ms[1].topic;
+    const focus = dualHip
+      ? "落地和离地时的换腿动作"
+      : titles[m.topic] || guidance.topicNames[m.topic] || "跑姿回看";
+    const title =
+      run.stage +
+      " · " +
+      focus +
+      (m.topic === "current" && Number.isInteger(m.frames?.[0]) ? ` · 第 ${m.frames[0] + 1} 帧` : "");
+    const banner = copy
+      ? "这段视频可能已叠加骨架。请换成无画线的原片，暂不依据本页调整动作。"
       : run.demo
         ? "翻拍示例，仅演示阅读方法。"
         : "";
-    const short = compareHip
-      ? "先对照左右脚刚落地的两帧，再对照刚离地的两帧。下方圆点标出离地时另一条腿的髋角。"
-      : "";
-    const evidence = refs.map((r) => guidance.note(r)).find(Boolean)?.takeaway;
-    const film = m.frames?.length && !guidance.isCopy(run);
-    const phase = hip(m) ? "换腿" : guidance.topicNames[m.topic] || "动作";
-    const refined = ms.some((x) => main(x).includes("回看"));
-    const full = /综合分析|速度|步频|时长|跑速|计时/.test(title);
+    if (copy) return { title, banner, groups: [], refs: [], readings: [] };
+
+    const refs = Array.from(
+      new Map(ms.flatMap((x) => (x.sources || []).map((r) => [r.id || r.title, r]))).values(),
+    );
+    const readings = new Map();
+    const groups = ms.map((x) => {
+      const rows = advice(x).filter((row) => {
+        if (row.label !== "读数") return true;
+        readings.set(row.id, row.value);
+        return false;
+      });
+      const suffix = dualHip ? (x.topic === "hips" ? " · 离地" : " · 落地") : "";
+      return { name: provider(x) + suffix, method: x.method, rows };
+    });
+    // Preserve each coach's distinct advice. Only share matching statements on the same movement.
+    if (groups.length === 2 && !dualHip) {
+      const [a, b] = groups;
+      // Keep a drill next to its conditions whenever the two training plans differ.
+      const training = (row) => !["", "回看"].includes(row.label);
+      const planKey = (g) => JSON.stringify(g.rows.filter(training).map(({ label, id }) => [label, id]));
+      const sameTraining = planKey(a) === planKey(b);
+      const common = a.rows.filter(
+        (row) =>
+          (!training(row) || sameTraining) &&
+          b.rows.some((other) => other.id === row.id && other.label === row.label),
+      );
+      if (common.length) {
+        const keys = new Set(common.map((row) => row.id));
+        for (const group of groups) group.rows = group.rows.filter((row) => !keys.has(row.id));
+        groups.unshift({ name: a.name + " 和 " + b.name + " 都提到", rows: common });
+      }
+    }
+    const trial = groups.some((g) => g.rows.some((r) => r.label === "试试"));
+    const limit = [
+      m.frames?.length && run.events?.length
+        ? run.autoEvents
+          ? "落地和离地由系统估算，请慢放核对。"
+          : "请核对手动标记。"
+        : "",
+      hip(m) ? "上身姿势也会影响髋角，不能只看角度判断抬腿高度。" : "",
+      trial ? "练习用熟悉的动作，保持原训练量，不适就停。" : "",
+    ].join("");
+    // Timing answers already contain the requested measurement, including exceptions
+    // such as longest support. Avoid repeating them in the general timing summary.
+    const full = ["timing", "splitSpeed"].includes(m.topic)
+      ? !readings.size
+      : m.topic === "overview" || /综合分析|速度|步频|时长|跑速|计时/.test(question(m));
+    return {
+      title,
+      banner,
+      refs,
+      full,
+      limit,
+      readings: [...readings.values()],
+      groups: groups.filter((g) => g.rows.length),
+    };
+  }
+  const sourceTitle = (r) => r.title + (r.year ? "（" + r.year + "）" : "");
+  function body(run, ms, print) {
+    const { title, banner, groups, readings, refs, full, limit } = report(run, ms);
+    const chart = ms.find((x) => x.topic === "hips") || ms[0];
+    const film = chart.frames?.length && !guidance.isCopy(run);
+    const cards = groups.map(
+      (g) =>
+        `<article class="${g.method === "llama" ? "qwen" : g.method ? "gpt" : ""}"><header>${esc(g.name)}</header>${tips(lines(g.rows))}</article>`,
+    );
+    const shared = cards.length > 1 && !groups[0].method ? cards.shift() : "";
     return `<div class="coaching-sheet">
-      <div class="paper-brand"><strong>Sprint<span>AI</span></strong><span>${esc(run.stage)}　/　${esc(phase)}复核　·　${esc(run.name)}</span></div>
+      <div class="paper-brand"><strong>Sprint<span>AI</span></strong><span>${esc(run.name)}</span></div>
       <h1>${esc(title)}</h1>
       ${banner ? `<div class="coach-warning">${banner}</div>` : ""}
-      ${!guidance.isCopy(run) ? `${refined ? '<div class="digest-label">教练要点 · 通俗转述</div>' : ""}<div class="report-tips${dual ? " two" : ""}">${ms.map((x) => `<article class="${x.method === "llama" ? "qwen" : "gpt"}"><header>${esc(provider(x))}${compareHip ? `<span>${x.topic === "hips" ? "看离地" : "看触地"}</span>` : ""}</header>${main(x)}</article>`).join("")}</div>` : ""}
-      ${short ? `<div class="joint-explainer">${short}</div>` : ""}
-      ${full ? stats(run, m) : ""}
+      ${shared ? `<div class="report-tips">${shared}</div>` : ""}
+      ${cards.length ? `<div class="report-tips${cards.length === 2 ? " two" : ""}">${cards.join("")}</div>` : ""}
+      ${full ? stats(run, ms[0]) : ""}
       ${film ? '<div class="film-target"></div>' : ""}
-      ${(film || full) && !guidance.isCopy(run) ? reportGraph(run, chart, { print }) : ""}
-      ${evidence ? `<div class="research-line"><b>研究提示</b>${esc(evidence)}</div>` : ""}
-      ${!full && !print && !guidance.isCopy(run) ? `<details class="more-stats"><summary>查看步频、时长和速度标定</summary>${stats(run, null)}</details>` : ""}
+      ${film || full ? reportGraph(run, chart, { print }) : ""}
+      ${readings.length ? `<div class="research-line"><b>本次测量</b>${esc(readings.join(""))}</div>` : ""}
+      ${!full && !print && !guidance.isCopy(run) ? `<details class="more-stats"><summary>查看步频、时长和速度标定</summary>${stats(run, ms[0])}</details>` : ""}
+      ${limit ? `<div class="paper-limit">${limit}</div>` : ""}
       ${
-        print
-          ? `<div class="paper-limit">二维侧拍估计 · ${run.autoEvents ? "自动判断触地和离地，请逐帧核实。" : "请复核手动标记。"}${hip(m) ? "上身姿势会影响髋角，不能把它当成大腿抬起的高度。" : ""}${!run.timing ? "未确认真实采样帧率。" : ""}</div>
-        <div class="paper-sources">${refs.map((r, i) => `<span>${i + 1}. ${esc(r.title)}${r.year ? "（" + esc(r.year) + "）" : ""}</span>`).join("")}</div>`
-          : originals(ms) + sources({ sources: refs })
+        !refs.length
+          ? ""
+          : print
+            ? `<div class="paper-sources">${refs.map((r, i) => `<span>${i + 1}. ${esc(sourceTitle(r))}</span>`).join("")}</div>`
+            : sources({ sources: refs })
       }
     </div>`;
+  }
+  function saveText(run, ms) {
+    const { title, banner, groups, readings, refs, full, limit } = report(run, ms);
+    const split = full && guidance.storedSplit(ms[0], run);
+    return [
+      title,
+      run.name,
+      banner,
+      ...groups.map((g) =>
+        [
+          g.name,
+          ...lines(g.rows).map(({ label, value }, i) => (i && label ? label + "　" + value : value)),
+        ].join("\n"),
+      ),
+      readings.join(""),
+      full && guidance.timing(run),
+      split && guidance.speedText(split),
+      limit,
+      refs.map((r, i) => `[${i + 1}] ${sourceTitle(r)}${r.source ? "　" + r.source : ""}`).join("\n"),
+    ]
+      .filter(Boolean)
+      .join("\n\n");
   }
   const film = (node, run, m, print = false) => {
     const mount = node.querySelector(".film-target");
@@ -161,7 +275,8 @@ const reports = (() => {
     window.print();
   }
   function openList(indexes) {
-    const ms = indexes.map((i) => d.messages[i]);
+    const run = d;
+    const ms = indexes.map((i) => run.messages[i]);
     if (!ms.length || !ms.every(isPlan)) return;
     const two = ms.length > 1,
       ix = indexes[0],
@@ -188,18 +303,7 @@ const reports = (() => {
       }
     };
     $("planSave").onclick = () => {
-      const text = [
-        d.name + " · " + d.stage,
-        question(ms[0]),
-        ...ms.flatMap((m) => [
-          provider(m),
-          m.answer,
-          ...(m.sources || []).map(
-            (s, i) =>
-              `[${i + 1}] ${s.title}\n${s.document || ""} · ${s.section || ""}\n${s.text}\n${s.source}`,
-          ),
-        ]),
-      ].join("\n\n");
+      const text = saveText(run, ms);
       download(new Blob([text], { type: "text/plain;charset=utf-8" }), "技术报告.txt");
     };
   }

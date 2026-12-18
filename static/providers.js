@@ -38,7 +38,7 @@ const engines = (() => {
     $("question").setAttribute("aria-label", $("question").placeholder);
     $("runCoach").title = cloud ? "发送至 OpenAI 生成报告" : "用本机模型生成报告";
     $("enginePreview").title = provider === "llama" ? "预览 Qwen4 的检索证据" : "预览 OpenAI 的检索证据";
-    $("modeHint").textContent = cloud ? "本机动捕 · OpenAI 文本分析" : "本机处理与保存";
+    $("modeHint").textContent = cloud ? "本机动捕 · OpenAI 教练" : "本机处理与保存";
     if ($("cpCoach")) $("cpCoach").title = "复核两段动作 · " + label();
   }
   async function sync() {
@@ -123,7 +123,7 @@ const engines = (() => {
      <label>API Key<input type="password" id="sessionKey" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="510" placeholder="${state.openai.configured ? "已配置，留空保留当前密钥" : "sk-…  仅输入到本机服务"}"></label>
      <div class="key-tools"><button id="keyCheck">测试连接</button><button id="forgetKey" ${state.openai.configured ? "" : "hidden"}>清除密钥</button></div>
      <p id="keyNote" role="status">测试使用固定短文本，会产生少量 API 用量。保存设置不会发起模型请求。</p>
-     <div class="cloud-note">密钥只在本机服务内存中，重启服务即清除。选用 OpenAI 后，提问和生成报告会将问题、阶段、必要的测量摘要与检索片段发送至 OpenAI。请勿填写身份信息。视频、文件名、原始骨架和历史问答留在本机。API 另行计费。</div>
+     <div class="cloud-note">密钥只在本机服务内存中，重启服务即清除。选用 OpenAI 后，提问和生成报告会将问题、阶段、必要的测量摘要与检索片段发送至 OpenAI。请勿填写身份信息。勾选看图后会额外发送局部原片及同帧骨架图，画面可能包含人脸。完整视频、文件名和历史问答留在本机。API 另行计费。</div>
     </div>
     <div class="engine-bottom"><button id="refresh" class="btn">${icon("refresh-cw")} 重新检查</button><button id="setEngine" class="btn primary">应用设置</button></div>
     </div>`,
@@ -286,6 +286,8 @@ const engines = (() => {
   $("enginePick").onclick = () => settings();
   $("enginePreview").onclick = preview;
   $("runCoach").onclick = () =>
-    ask($("question").value.trim() || (provider === "ollama" ? "" : guidance.general));
-  return { sync, settings, payload, describe, pending, preview, label };
+    firstReview.applicable()
+      ? firstReview.create()
+      : ask($("question").value.trim() || (provider === "ollama" ? "" : guidance.general));
+  return { sync, settings, payload, describe, pending, preview, label, status: () => state };
 })();

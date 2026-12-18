@@ -1,5 +1,6 @@
 """Optional OpenAI Responses transport. One session key in backend memory only."""
 
+import base64
 import json
 import re
 import threading
@@ -73,7 +74,7 @@ def _exchange(token, payload):
         return client.post(URL, json=payload, headers={"Authorization": "Bearer " + token})
 
 
-def complete(model, instructions, data, schema, *, test=False):
+def complete(model, instructions, data, schema, *, test=False, jpeg=None):
     with _lock:
         token = _key
     if not token:
@@ -99,6 +100,23 @@ def complete(model, instructions, data, schema, *, test=False):
             "reasoning": {"effort": "low" if test else "medium"},
             "max_output_tokens": 768 if test else 4200,
         }
+        if jpeg is not None:
+            if not isinstance(jpeg, bytes) or not jpeg.startswith(b"\xff\xd8") or len(jpeg) > 3_000_000:
+                raise CloudError("本机关键帧图不可用，没有发送。")
+            payload["input"] = [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "input_text", "text": payload["input"]},
+                        {
+                            "type": "input_image",
+                            "detail": "high",
+                            "image_url": "data:image/jpeg;base64,"
+                            + base64.b64encode(jpeg).decode("ascii"),
+                        },
+                    ],
+                }
+            ]
         res = _exchange(token, payload)
         if res.status_code != 200:
             detail = {

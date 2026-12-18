@@ -26,6 +26,7 @@ import llama_service
 import media
 import metrics
 import openai_service
+import overview
 import phase_readings
 import pose
 import reading
@@ -96,7 +97,12 @@ def update_metrics(d, events=None):
     return d
 
 
-def analyze(id, name, stage, source=None):
+reviews = overview.ReviewStore(
+    lambda rid: read(rid), lambda rid: folder(rid), lambda p, x: save(p, x), guard
+)
+
+
+def analyze(id, name, stage, source=None, options=None):
     def report(progress, label):
         jobs[id] = {"progress": round(progress, 2), "state": "working", "label": label}
 
@@ -160,6 +166,14 @@ def analyze(id, name, stage, source=None):
         )
         update_metrics(d)
         save(directory / "analysis.json", d)
+        # Analysis is a durable result. A failed writer must never delete a video.
+        if id != "demo":
+            report(99, "已提取步态，正在准备第一份教练报告")
+            try:
+                reviews.start(d, options or overview.Options())
+            except Exception:
+                jobs[id] = {"state": "done", "progress": 100, "overviewFailed": True}
+                return
         jobs[id] = {"state": "done", "progress": 100}
     except Exception as exc:
         traceback.print_exc()
@@ -181,7 +195,8 @@ def status():
     import coach
 
     return {
-        "briefVersion": 2,
+        "briefVersion": 3,
+        "autoReview": True,
         "pose": pose.ready(),
         "coach": coach.status(),
         "notes": len(retrieval.catalog()),
@@ -277,7 +292,15 @@ def list_runs():
 
 
 @app.post("/api/runs")
-def upload(file: UploadFile = File(...), stage: str = Form("途中跑")):
+def upload(file: UploadFile = File(...), stage: str = Form("途中跑"), reviewOptions: str = Form("{}")):
+    try:
+        if len(reviewOptions) > 512:
+            raise ValueError
+        options = overview.Options.model_validate_json(reviewOptions)
+    except ValueError:
+        raise HTTPException(422, "请检查自动分析模型和看图选项。") from None
+    if options.provider == "openai" and not openai_service.config()["configured"]:
+        raise HTTPException(400, "请先在教练设置中配置 OpenAI，或选用本机分析。")
     if stage not in STAGES:
         raise HTTPException(422, "请选择技术阶段。")
     if file.size and file.size > limit:
@@ -291,7 +314,7 @@ def upload(file: UploadFile = File(...), stage: str = Form("途中跑")):
             shutil.copyfileobj(file.file, out)
         jobs[id] = {"progress": 1, "state": "working", "label": "等待本机处理"}
         name = Path(file.filename or "训练视频").name[:130]
-        queue.submit(analyze, id, name, stage, src)
+        queue.submit(analyze, id, name, stage, src, options)
     except Exception:
         shutil.rmtree(path, ignore_errors=True)
         raise
@@ -312,6 +335,37 @@ def get(id: str):
         if (folder(id) / "analysis.json").exists()
         else read(id)
     )
+
+
+@app.get("/api/runs/{id}/overview")
+def get_review(id: str):
+    with guard:
+        d = read(id)
+        return {"revision": d["revision"], "report": reviews.current(d)}
+
+
+@app.post("/api/runs/{id}/overview")
+def create_review(id: str, options: overview.Request):
+    d = read(id)
+    check(d, options.revision)
+    if options.provider == "openai" and not openai_service.config()["configured"]:
+        raise HTTPException(400, "请先配置 OpenAI 密钥，或使用本机分析。")
+    return reviews.start(d, options, split=options.split, refresh=options.refresh)
+
+
+@app.get("/api/runs/{id}/proof")
+def contact_sheet(id: str, ticket: str):
+    from fastapi.responses import Response
+
+    with guard:
+        report = reviews.current(read(id))
+        if not report or report.get("ticket") != ticket or not report.get("grid"):
+            raise HTTPException(404, "此版本暂无关键帧对照。")
+        try:
+            image = (folder(id) / "review.jpg").read_bytes()
+        except OSError:
+            raise HTTPException(404, "请在原片中复核动作。") from None
+        return Response(image, media_type="image/jpeg")
 
 
 @app.get("/api/runs/{id}/video")
@@ -507,4 +561,4 @@ if __name__ == "__main__":
 
     if (DATA / "demo/video.mp4").is_file() and not (DATA / "demo/analysis.json").exists():
         analyze("demo", "侧面短跑示例.mp4", "途中跑")
-    uvicorn.run(app, host="127.0.0.1", port=8765, log_level="warning")
+    uvicorn.run(app, host="127.0.0.1", port=int(os.getenv("SPRINTAI_PORT", "8765")), log_level="warning")

@@ -12,7 +12,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent
 MODEL = ROOT / "models/e5"
 LIB = ROOT / "library"
-FAMILIES = ("papers", "books", "sprint", "training")
+FAMILIES = ("papers", "books", "sprint", "training", "coaching")
 LOCK = threading.Lock()
 VERSION = "e5-small-761b726-480-v1"
 

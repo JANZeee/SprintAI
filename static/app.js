@@ -451,7 +451,9 @@ async function load(id, fallback = true) {
     $("events").scrollTop = 0;
     $("question").value = "";
     setMode(d.demo ? "original" : "overlay");
+    const review = firstReview.attach(d);
     fill();
+    await review;
   } catch (e) {
     if (token !== loading) return;
     if (fallback && id !== "demo") {
@@ -541,7 +543,7 @@ function importDialog(file, target = 1) {
   const comparing = page === "compare";
   modal(
     comparing ? "导入对比视频" : "导入训练视频",
-    `<label class="dropzone" id="zone">${icon("cloud-upload")}<strong id="uploadName">点击选择或拖入视频</strong><span class="muted">MP4、MOV、WebM、AVI · 最大 500 MB</span><input id="file" type="file" accept="video/*,.mov,.avi" hidden></label>${comparing ? '<label class="field">导入位置<select id="targetSlot"><option value="0">A · 主视频</option><option value="1">B · 参考视频</option></select></label>' : ""}${stages("途中跑")}<p>单人侧面、全身清楚入镜。最长 60 秒，最多 3600 帧。建议 120 fps 原片不超过 30 秒，240 fps 不超过 15 秒。</p><p>本机分析并保存无声副本，源文件保持不变。</p>${foot("开始分析")}`,
+    `<label class="dropzone" id="zone">${icon("cloud-upload")}<strong id="uploadName">点击选择或拖入视频</strong><span class="muted">MP4、MOV、WebM、AVI · 最大 500 MB</span><input id="file" type="file" accept="video/*,.mov,.avi" hidden></label>${comparing ? '<label class="field">导入位置<select id="targetSlot"><option value="0">A · 主视频</option><option value="1">B · 参考视频</option></select></label>' : ""}${stages("途中跑")}${firstReview.optionsUI()}<p>单人侧面、全身清楚入镜。最长 60 秒，最多 3600 帧。建议 120 fps 原片不超过 30 秒，240 fps 不超过 15 秒。</p><p>本机分析并保存无声副本，源文件保持不变。</p>${foot("开始分析")}`,
   );
   function choose(f) {
     if (f) file = f;
@@ -549,6 +551,7 @@ function importDialog(file, target = 1) {
     $("ok").disabled = !file || file.size > 500 * 1024 * 1024;
     $("formError").textContent = file && $("ok").disabled ? "文件过大，请剪辑后再试。" : "";
   }
+  firstReview.bindOptions();
   if (comparing) $("targetSlot").value = target;
   choose(file);
   $("file").onchange = (e) => choose(e.target.files[0]);
@@ -557,6 +560,7 @@ function importDialog(file, target = 1) {
     const data = new FormData();
     data.append("file", file);
     data.append("stage", $("stageInput").value);
+    if ($("reviewEngine")) data.append("reviewOptions", JSON.stringify(firstReview.options()));
     modal(
       "正在本机分析",
       `<div class="wrapall">${esc(file.name)}</div><div class="load"><b id="jobProgress" style="width:1%"></b></div><p id="jobText">正在读取视频…</p>`,
@@ -564,10 +568,14 @@ function importDialog(file, target = 1) {
     );
     try {
       const { id } = await api("/api/runs", "POST", data);
+      let overviewFailed = false;
       for (;;) {
         await new Promise((r) => setTimeout(r, 550));
         const job = await api("/api/jobs/" + id);
-        if (job.state === "done") break;
+        if (job.state === "done") {
+          overviewFailed = !!job.overviewFailed;
+          break;
+        }
         if (job.state === "error") throw Error(job.label);
         $("jobText").textContent = job.label;
         $("jobProgress").style.width = job.progress + "%";
@@ -575,8 +583,15 @@ function importDialog(file, target = 1) {
       busy = false;
       dialog.close();
       if (comparing) await window.compareView.replace(target, id);
-      else await load(id);
-      toast("分析完成，已保存到本机训练记录");
+      else {
+        await load(id);
+        if (d?.id === id && firstReview.applicable()) tab("coach");
+      }
+      toast(
+        overviewFailed
+          ? "动捕已保存。总评未能启动，请在 AI 教练里点生成分析。"
+          : "动捕已完成，已保存到本机训练记录",
+      );
     } catch (e) {
       modal("未完成分析", `<p>${esc(e.message)}</p>${foot("重新选择")}`);
       $("ok").onclick = () => importDialog(null, target);
@@ -632,6 +647,7 @@ async function edit(change) {
     if (current !== d) return;
     d = next;
     dialog.close();
+    firstReview.attach(d);
     fill();
     toast("已重新计算并保存");
   } catch (e) {
@@ -736,17 +752,18 @@ function chat() {
     seg = segmentTool.read(d);
   originBanner();
   $("coachTools").innerHTML =
-    `<button data-prompt="${guidance.general}">综合分析</button><button data-prompt="我的步频是多少？">${d.timing && d.summary.cadence ? d.summary.cadence + " 步/分" : "看步频"}</button>${d.demo ? "" : `<button class="calibrate" id="calibrate">${seg ? seg.mps.toFixed(2) + " m/s · 重新标定" : "标定速度"}</button>`}`;
+    `${firstReview.controls()}<button data-prompt="我的步频是多少？">${d.timing && d.summary.cadence ? d.summary.cadence + " 步/分" : "看步频"}</button>${d.demo ? "" : `<button class="calibrate" id="calibrate">${seg ? seg.mps.toFixed(2) + " m/s · 重新标定" : "标定速度"}</button>`}`;
   if ($("calibrate")) $("calibrate").onclick = () => segmentTool.open(() => chat());
   const rows =
     d.messages.map((m, i) => guidance.localRows(d, i) + reports.history(m, i)).join("") +
     guidance.localRows(d, d.messages.length);
   c.innerHTML =
-    (rows || "<p>可以问具体动作，或点综合分析查看这一趟。点帧号直接回放。</p>") +
+    (rows || "<p>可以问具体动作。点帧号直接回放。</p>") +
     (asking
       ? `<p class="askWait">${esc(engines.pending())}</p>`
       : `<div class="qs">${["换腿时我需要把一条腿抬得更高吗？", "如何改善落脚位置？", "摆臂怎么练？", "如何改善支撑期屈膝？", "分析当前帧", "下一次怎么拍？"].map((q) => `<button data-prompt="${q}">${q}</button>`).join("")}</div>`);
   $("runCoach").disabled = $("enginePick").disabled = $("ask").querySelector("button").disabled = asking;
+  firstReview.bind();
   const latest = c.querySelectorAll(".q");
   if (asking) c.scrollTop = c.scrollHeight;
   else if (latest.length) c.scrollTop = latest[latest.length - 1].offsetTop - c.offsetTop - 8;
@@ -765,6 +782,7 @@ async function ask(question) {
     return;
   }
   v.pause();
+  firstReview.showThread();
   const local = guidance.localAnswer(qs, d);
   if (input.value.trim() === qs) input.value = "";
   if (local) {
@@ -895,6 +913,7 @@ function csv() {
   );
 }
 async function printReport() {
+  if (firstReview.current()) return firstReview.print();
   const s = d.summary,
     c = document.createElement("canvas");
   c.width = d.width;
@@ -912,15 +931,7 @@ async function printReport() {
  <h2>全片汇总</h2><p>双膝与躯干同时可用 ${s.quality}%。最小膝内角左 ${degrees(s.leftKnee)}、右 ${degrees(s.rightKnee)}，躯干倾角中位数 ${degrees(s.trunk)}。<br>步频 ${s.cadence ?? "—"} 步/分，支撑 ${s.contactMs ?? "—"} ms，腾空 ${s.flightMs ?? "—"} ms。</p>
  <p>${d.demo ? "本例为带骨架的屏幕翻拍，仅作演示。" : ""}${esc(d.warnings.join(" "))}单机位二维估计，遮挡可能使左右互换，空白项表示依据不足。</p>
  <h2>${d.autoEvents ? "候选" : "人工校正"}步态事件</h2><p>${d.events.map((e) => ename(e) + " · 第 " + (e.frame + 1) + " 帧").join("　") || "暂无事件"}</p>
- ${reportGraph(d, d.messages.findLast(reports.isPlan) || {}, { print: true })}
- ${d.messages
-   .filter(reports.isPlan)
-   .slice(-1)
-   .map(
-     (m) =>
-       `<h2>${esc(guidance.question(m))} · ${esc(engines.describe(m))}</h2><p>${esc(guidance.parse(m).教练解读 || guidance.parse(m).回看)}</p>`,
-   )
-   .join("")}`;
+ ${reportGraph(d, {}, { print: true })}`;
   const im = $("print").querySelector("img");
   im.src = c.toDataURL("image/jpeg", 0.9);
   await im.decode();
@@ -928,7 +939,13 @@ async function printReport() {
 }
 $("export").onclick = () => {
   const choices = [
-    ["file-text", "打印分析报告 / 保存 PDF", "包含当前画面、角度曲线、步态事件和最近一次教练结论"],
+    [
+      "file-text",
+      "打印分析报告 / 保存 PDF",
+      firstReview.current()
+        ? "本次总评、同帧对照图、角度曲线和参考资料，不含问答记录"
+        : "包含当前画面、关节角度曲线及步态事件",
+    ],
     ["file-spreadsheet", "逐帧数据 CSV", "每帧的双侧关节角度及事件标记"],
     ["file-json", "完整数据 JSON", "26 个关键点、置信分数、角度和标记，帧号从 0 起"],
     ["video", "骨架叠加视频 MP4", "按文件播放速度导出，无音轨。示例仍保留原有画线"],
@@ -972,7 +989,7 @@ $("export").onclick = () => {
   }
 };
 document.addEventListener("DOMContentLoaded", async () => {
-  await guidance.ready;
+  await Promise.all([guidance.ready, engines.sync().catch(() => $("health").classList.add("off"))]);
   const params = new URLSearchParams(location.search);
   const startCompare = params.get("view") === "compare";
   const target = params.get("run");
@@ -981,7 +998,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     layout();
     await load(/^(?:demo|[a-f0-9]{16})$/.test(target) ? target : localStorage.runId || "demo");
     if (d && params.get("coach") === "1") tab("coach");
-    if (d && params.has("report")) reports.show(params.get("report"));
+    if (d && params.get("report") === "overview" && firstReview.applicable()) firstReview.full();
+    else if (d && params.has("report")) reports.show(params.get("report"));
     if (params.get("library") === "1") library();
   }
   if (params.get("settings") === "1") {
@@ -989,11 +1007,5 @@ document.addEventListener("DOMContentLoaded", async () => {
     cleaned.searchParams.delete("settings");
     window.history.replaceState(null, "", cleaned.href);
     await engines.settings("openai");
-  } else {
-    try {
-      await engines.sync();
-    } catch {
-      $("health").classList.add("off");
-    }
   }
 });

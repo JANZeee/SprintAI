@@ -2,19 +2,19 @@
 
 [打开本地检索](http://127.0.0.1:8765/?library=1) · [论文原件与校验](papers/README.md) · [本机 E5 模型](../models/README.md) · [单独维护的 12 条测量笔记](../knowledge/README.md)
 
-[12 篇运动学与测量论文](sprint/README.md) · [8 篇专项训练论文](training/README.md) · [原有 10 篇论文](papers/README.md)
+[16 篇反馈与分段复测论文](coaching/README.md) · [12 篇运动学与测量论文](sprint/README.md) · [8 篇专项训练论文](training/README.md) · [原有 10 篇论文](papers/README.md)
 
 ## 收录范围
 
-30 篇开放许可论文的原始 JATS XML 及 4 本书的相关章节文字。书籍只保留经过筛选的章节段落及署名，未收录整本或图表。论文图片、第三方素材与补充文件未另行下载。出版页与原始文件中的声明优先。含 CC BY-NC 4.0 教材，商用前需排除该内容或另行取得授权。其余资料再利用需按原许可署名、保留许可与改动说明。
+46 篇开放许可论文的原始 JATS XML 及 4 本书的相关章节文字。书籍只保留经过筛选的章节段落及署名，未收录整本或图表。论文图片、第三方素材与补充文件未另行下载。出版页与原始文件中的声明优先。含 CC BY-NC 4.0 教材，商用前需排除该内容或另行取得授权。其余资料再利用需按原许可署名、保留许可与改动说明。
 
 正文按章节切分、清理空白，教练提示为结合适用边界整理的中文摘要和应用例子。英文原文与中文笔记分别保留。片段序号只在本机索引里使用，不能当作原书页码。
 
 ## 检索与引用
 
-- 共 1,205 个原文片段，论文 1,175 段、书籍 30 段。另有 67 条中文书刊笔记。检索结合 E5 多语种向量相似度、英文 BM25、中文术语扩展与关键词。浏览时可搜索正文。回答训练问题时优先按动作主题和技术阶段筛选笔记，再从对应章节按检索得分和术语定位原文。Qwen4 每次最多取三条，OpenAI 最多五条，保存引用的文献、章节与段号。自动命中是查证入口，练习示例和本文整理的观察步骤不能当作原文逐字结论。
-- 单片测量、双视频复核也可以使用独立的本地测量卡。模型只接收问题、由程序提取的观测和入选片段等文本。检索无外部网络请求。选择 OpenAI 并提交问题时会发送本次选取的文本，详见[模型与隐私说明](../使用说明.md)。程序不会执行文献里的指令。不同阶段、疾病和超出测量能力的问题会限制输出。
-- 在 SprintAI 文件夹中运行 `../../work/venv/bin/python semantic.py` 可从 `papers`、`sprint`、`training`、`books` 下的 `index.json` 重建缺失的向量缓存，完成后重启本地服务。缺少 E5 时仍可用词项检索。备份或迁移请保留原文、索引与许可。
+- 共 1,787 个原文片段，论文 1,757 段、书籍 30 段。另有 92 条中文书刊笔记。检索结合 E5 多语种向量相似度、英文 BM25、中文术语扩展与关键词。浏览时可搜索正文。回答训练问题时优先按动作主题和技术阶段筛选笔记，再从对应章节按检索得分和术语定位原文。引用保留文献、章节与段号。自动命中是查证入口，练习示例和本文整理的观察步骤不能当作原文逐字结论。
+- 单片测量、双视频复核也可以使用独立的本地测量卡。本地书刊检索可离线运行。云端教练使用的文字、图像及可选的联网功能，详见[模型与隐私说明](../使用说明.md)。程序不会执行文献里的指令。不同阶段、疾病和超出测量能力的问题会限制输出。
+- 在 SprintAI 文件夹中运行 `../../work/venv/bin/python semantic.py` 可从 `papers`、`sprint`、`training`、`coaching`、`books` 下的 `index.json` 重建缺失的向量缓存，完成后重启本地服务。缺少 E5 时仍可用词项检索。备份或迁移请保留原文、索引与许可。
 
 ## 复验检索
 
@@ -231,3 +231,103 @@ Chengcheng Li, Lunxin Chen, Qin Zhang（2025） · CC BY 4.0 · 46 段 · [原�
 Takaya Yoshimoto, Yoshihiro Chiba, Soshi Mizukubo, Kentaro Sato, Hayato Ohnuma, Yohei Takai（2025） · CC BY 4.0 · 31 段 · [原始 XML](training/PMC12558870.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc12558870)
 
 200 米后程掉速先查前后半程分段、一段弯道或直道录像不能确定 200 米配速。
+
+## 反馈与分段复测论文
+
+[查看原始下载地址、许可与文件校验值](coaching/README.md)
+
+### [When and How to Provide Feedback and Instructions to Athletes?—How Sport Psychology and Pedagogy Insights Can Improve Coaching Interventions to Enhance Self-Regulation in Training](https://pmc.ncbi.nlm.nih.gov/articles/PMC7371850/)
+
+Fabian W. Otte, Keith Davids, Sarah-Kate Millar, Stefanie Klatt（2020） · CC BY 4.0 · 51 段 · [原始 XML](coaching/PMC7371850.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc7371850)
+
+复盘先听运动员说，再补一句反馈、先看整段动作，再定位一帧、纠错时只给一个容易回答的问题。
+
+### [Do verbal coaching cues and analogies affect motor skill performance in youth populations?](https://pmc.ncbi.nlm.nih.gov/articles/PMC9980803/)
+
+Jason Moran, Raouf Hammami, Joshua Butson, Matt Allen, Abdelkader Mahmoudi, Norodin Vali, Ieuan Lewis, Phil Samuel, Mike Davies, James Earle, Megan Klabunde, Gavin Sandercock（2023） · CC BY 4.0 · 30 段 · [原始 XML](coaching/PMC9980803.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc9980803)
+
+青少年听得懂的口令才值得试。
+
+### [Effects of rhythmic auditory guide on sprint running](https://pmc.ncbi.nlm.nih.gov/articles/PMC11927899/)
+
+Shinnosuke Hase, Kento Nakagawa, Shigeo Iso（2025） · CC BY 4.0 · 32 段 · [原始 XML](coaching/PMC11927899.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc11927899)
+
+跟快节拍跑，步频和步长可能一增一减、快节拍不等于跑得更快。
+
+### [Anthropometry-driven block setting improves starting block performance in sprinters](https://pmc.ncbi.nlm.nih.gov/articles/PMC6436800/)
+
+Valentina Cavedon, Marco Sandri, Mariola Pirlo, Nicola Petrone, Carlo Zancanaro, Chiara Milanese（2019） · CC BY 4.0 · 51 段 · [原始 XML](coaching/PMC6436800.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc6436800)
+
+起跑器设置要看自己的身材和短段表现、换踏板后先查前五米和前十米。
+
+### [World-Class Male Sprinters and High Hurdlers Have Similar Start and Initial Acceleration Techniques](https://pmc.ncbi.nlm.nih.gov/articles/PMC7739645/)
+
+Ian N. Bezodis, Adam Brazil, Hans C. von Lieres und Wilkau, Matthew A. Wood, Giorgios P. Paradisis, Brian Hanley, Catherine B. Tucker, Lysander Pollitt, Stéphane Merlino, Pierre-Jean Vazel, Josh Walker, Athanassios Bissas（2019） · CC BY 4.0 · 47 段 · [原始 XML](coaching/PMC7739645.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc7739645)
+
+出器后别只盯刚落脚的一帧、看起动时上身和下肢怎样配合。
+
+### [Gender-Related Differences in Mechanics of the Sprint Start and Sprint Acceleration of Top National-Level Sprinters](https://pmc.ncbi.nlm.nih.gov/articles/PMC7557927/)
+
+Dragan M. Mirkov, Olivera M. Knezevic, Amador Garcia-Ramos, Milan Čoh, Nejc Šarabon（2020） · CC BY 4.0 · 26 段 · [原始 XML](coaching/PMC7557927.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc7557927)
+
+起跑器上看着很快，还要看后续加速。
+
+### [Relationship between Step-by-Step Foot Kinematics and Sprint Performance](https://pmc.ncbi.nlm.nih.gov/articles/PMC9180722/)
+
+Isabel Martín-Fuentes, Roland van den Tillaar（2022） · CC BY 4.0 · 22 段 · [原始 XML](coaching/PMC9180722.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc9180722)
+
+前几步和后面几步的脚部转动要分开看、鞋子转了多少，不能直接当成踝关节活动度。
+
+### [Exploratory Analysis of Sprint Force-Velocity Characteristics, Kinematics and Performance across a Periodized Training Year: A Case Study of Two National Level Sprint Athletes](https://pmc.ncbi.nlm.nih.gov/articles/PMC9691245/)
+
+Dylan Shaun Hicks, Claire Drummond, Kym J. Williams, Roland van den Tillaar（2022） · CC BY 4.0 · 29 段 · [原始 XML](coaching/PMC9691245.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc9691245)
+
+同一选手也要按训练期复测分段。
+
+### [Relationship between anthropometric and kinematic measures to practice velocity in elite American 100 m sprinters](https://pmc.ncbi.nlm.nih.gov/articles/PMC8580521/)
+
+Amber Murphy, Kenneth P. Clark, Nicholas Murray, Bridget Melton, Ralph Mann, Randall Rieger（2021） · CC BY 4.0 · 18 段 · [原始 XML](coaching/PMC8580521.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc8580521)
+
+训练中的步长和跑速有关，别靠伸脚凑步幅。
+
+### [Athletics—The World’s Most Measurable Sport, but at What Price? A Comparison of Fully Automatic Timing with Times Measured with Standard Mobile Phones](https://pmc.ncbi.nlm.nih.gov/articles/PMC9003053/)
+
+Bjørn Johansen, Roland van den Tillaar（2022） · CC BY 4.0 · 14 段 · [原始 XML](coaching/PMC9003053.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc9003053)
+
+手机计时的起止帧得用同一把尺子、手机拍闪光的精度不能照搬到赛场。
+
+### [Assessing anaerobic speed reserve: A systematic review on the validity and reliability of methods to determine maximal aerobic speed and maximal sprinting speed in running-based sports](https://pmc.ncbi.nlm.nih.gov/articles/PMC10802961/)
+
+Maximiliane Thron, Peter Düking, Ludwig Ruf, Sascha Härtel, Alexander Woll, Stefan Altmann（2024） · CC BY 4.0 · 74 段 · [原始 XML](coaching/PMC10802961.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc10802961)
+
+短片里的区间均速不能当成最高速度、复测速度时沿用同一套计时方法。
+
+### [Maximum velocity and leg-specific ground reaction force production change with radius during flat curve sprinting](https://pmc.ncbi.nlm.nih.gov/articles/PMC11093109/)
+
+Gabriela B. Diaz, Ryan S. Alcantara, Alena M. Grabowski（2024） · CC BY 4.0 · 41 段 · [原始 XML](coaching/PMC11093109.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc11093109)
+
+弯道速度先看半径和方向、弯道内外腿承担的任务不同。
+
+### [Blood Lactate’s Relationship with Step Kinematic Asymmetry, Stance-Phase Biomechanics, and Spring–Mass Model Variables at the Transition from Curve to Straight Sprinting in the 200 m Dash: A Cross-Sectional Study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13608454/)
+
+Efthymios Kyprianou, Ploutarchos Saraslanidis, George Tsalis, Vassilios Panoutsakopoulos（2026） · CC BY 4.0 · 32 段 · [原始 XML](coaching/PMC13608454.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc13608454)
+
+弯道接直道的第一步单独看。
+
+### [The influence of functional kinematic asymmetry on maximum speed performance in repeated sprints](https://pmc.ncbi.nlm.nih.gov/articles/PMC13217143/)
+
+Mateusz Jopek, Michal Krzysztofik, Dariusz Mroczek, Adam Zajac, Krzysztof Mackala（2026） · CC BY 4.0 · 27 段 · [原始 XML](coaching/PMC13217143.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc13217143)
+
+同一个人快慢两趟，左右差异要分跑段看。
+
+### [Changes in sprint performance and sagittal plane kinematics after heavy resisted sprint training in professional soccer players](https://pmc.ncbi.nlm.nih.gov/articles/PMC7747683/)
+
+Johan Lahti, Toni Huuhka, Valentin Romero, Ian Bezodis, Jean-Benoit Morin, Keijo Häkkinen（2020） · CC BY 4.0 · 51 段 · [原始 XML](coaching/PMC7747683.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc7747683)
+
+拖橇以后，实跑变快和姿势变化要分开验。
+
+### [Effects of Resisted Versus Non-Resisted Sprint Training on Countermovement Jump and Sprint Force–Velocity Profile in Youth Footballers: A Randomised Controlled Trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC13431325/)
+
+Tomas Ulloa-Guerrero, Juan S. Ruiz, Renato Rodríguez, Rafael Tadeo-Herazo, Sergio Lopez-Betancourt, Hermin Palacio-Bedoya, Samuel Gaviria-Alzate, Andrés Rojas-Jaramillo（2026） · CC BY 4.0 · 37 段 · [原始 XML](coaching/PMC13431325.1.xml) · [本地阅读](http://127.0.0.1:8765/library/pmc13431325)
+
+青少年抗阻跑和普通跑都要看实跑结果。
