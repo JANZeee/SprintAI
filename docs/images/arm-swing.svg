@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 366" width="1140" height="366" role="img" aria-labelledby="heading description">
+  <title id="heading">SprintAI · 途中跑的左臂前摆</title>
+  <desc id="description">根据同一次左脚支撑时的三个动作帧绘制。运动员朝左跑，橙色圆环标记左肘，角度为肩、肘、腕形成的二维内角。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1829"/><stop offset=".62" stop-color="#16263a"/><stop offset="1" stop-color="#0e192b"/></linearGradient>
+    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M0 38V0H38" stroke="#95bee8" stroke-opacity=".11" fill="none"/></pattern>
+  </defs>
+  <rect width="1140" height="366" rx="18" fill="url(#bg)"/>
+  <rect width="1140" height="366" rx="18" fill="url(#grid)"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" fill="#f8fbff">
+    <path fill="#ff6335" transform="translate(34 22) scale(.8)" d="M0 31 17 3h10L10 31zm14 0L31 3h10L24 31zm14 0 8-13 6 13Z"/>
+    <text x="78" y="46" font-size="30" font-style="italic" font-weight="bold" letter-spacing="-1">Sprint<tspan fill="#ff6f43">AI</tspan></text>
+    <path d="M207 23v26" stroke="#70849d"/>
+    <text x="231" y="45" font-size="23" font-weight="600">途中跑 · 左臂前摆</text>
+    <path d="M958 36h-48m11-10-11 10 11 10" stroke="#d6e6f8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="973" y="44" font-size="20" fill="#d6e6f8">跑动方向</text>
+    <path d="M32 71H1108 M380 97V337 M760 97V337" stroke="#8daacb" stroke-opacity=".27"/>
+    <g transform="translate(0 0)" stroke-linecap="round" stroke-linejoin="round">
+      <text x="217" y="142" fill="#bacedf" font-size="19">第 50 帧</text>
+      <text x="216" y="186" font-weight="bold" font-size="29">左脚触地</text>
+      <text x="214" y="255" fill="#ff895b" font-weight="bold" font-size="48" letter-spacing="-1">122.5°</text>
+      <text x="217" y="286" fill="#c5d5ec" font-size="19">左肘内角</text>
+      <path d="M98 139L113 172L104 196" fill="none" stroke="#4caeff" stroke-width="5.5" opacity="0.84"/>
+      <circle cx="113" cy="172" r="4" fill="#4caeff" stroke="#d9e9fe" stroke-width="1.3"/>
+      <circle cx="104" cy="196" r="3" fill="#d9e9fe" stroke="none" stroke-width="0"/>
+      <path d="M106 201L88 248L140 240" fill="none" stroke="#4caeff" stroke-width="6" opacity="1"/>
+      <path d="M140 240L146 232L166 247L140 240" fill="none" stroke="#4caeff" stroke-width="3.6" opacity="1"/>
+      <circle cx="88" cy="248" r="5" fill="#4caeff" stroke="#d9e9fe" stroke-width="1.8"/>
+      <circle cx="140" cy="240" r="4" fill="#4caeff" stroke="#d9e9fe" stroke-width="1.5"/>
+      <path d="M99 111.5L105 130L115 203" stroke="#d9e9fe" stroke-width="6" fill="none"/>
+      <circle cx="99" cy="111.5" r="14" fill="#d9e9fe"/>
+      <path d="M120 142L98 139L106 201L122 203L120 142" fill="none" stroke="#d9e9fe" stroke-width="3" opacity="0.65"/>
+      <path d="M122 203L99 253L91 306" fill="none" stroke="#ff7847" stroke-width="6" opacity="1"/>
+      <path d="M91 306L96 312L74 318L91 306" fill="none" stroke="#ff7847" stroke-width="3.6" opacity="1"/>
+      <circle cx="99" cy="253" r="5" fill="#ff7847" stroke="#d9e9fe" stroke-width="1.8"/>
+      <circle cx="91" cy="306" r="4" fill="#ff7847" stroke="#d9e9fe" stroke-width="1.5"/>
+      <circle cx="122" cy="203" r="4" fill="#d9e9fe" stroke="none" stroke-width="0"/>
+      <circle cx="106" cy="201" r="4" fill="#d9e9fe" stroke="none" stroke-width="0"/>
+      <path d="M120 142L136 177L120 204" fill="none" stroke="#101e32" stroke-width="11" opacity="1"/>
+      <path d="M120 142L136 177L120 204" fill="none" stroke="#ff602d" stroke-width="7.5" opacity="1"/>
+      <circle cx="120" cy="142" r="4" fill="#d9e9fe" stroke="none" stroke-width="0"/>
+      <circle cx="120" cy="204" r="4.2" fill="#d9e9fe" stroke="none" stroke-width="0"/>
+      <circle cx="136" cy="177" r="17" fill="#ff6e3933" stroke="none" stroke-width="0"/>
+      <circle cx="136" cy="177" r="8" fill="#ff5a20" stroke="#fff" stroke-width="2.5"/>
+    </g>
+    <g transform="translate(380 0)" stroke-linecap="round" stroke-linejoin="round">
+      <text x="217" y="142" fill="#bacedf" font-size="19">第 63 帧</text>
+      <text x="216" y="186" font-weight="bold" font-size="29">支撑中段</text>
+      <text x="214" y="255" fill="#ff895b" font-weight="bold" font-size="48" letter-spacing="-1">108.5°</text>
+      <text x="217" y="286" fill="#c5d5ec" font-size="19">左肘内角</text>
+      <path d="M104 144L115 176L106 198" fill="none" stroke="#4caeff" stroke-width="5.5" opacity="0.84"/>
+      <circle cx="115" cy="176" r="4" fill="#4caeff" stroke="#d9e9fe" stroke-width="1.3"/>
+      <circle cx="106" cy="198" r="3" fill="#d9e9fe" stroke="none" stroke-width="0"/>
+      <path d="M106 206L61 225L101 244" fill="none" stroke="#4caeff" stroke-width="6" opacity="1"/>
+      <path d="M101 244L111 242L109 241L101 244" fill="none" stroke="#4caeff" stroke-width="3.6" opacity="1"/>
+      <circle cx="61" cy="225" r="5" fill="#4caeff" stroke="#d9e9fe" stroke-width="1.8"/>
+      <circle cx="101" cy="244" r="4" fill="#4caeff" stroke="#d9e9fe" stroke-width="1.5"/>
+      <path d="M94 117.5L102 136L115 207" stroke="#d9e9fe" stroke-width="6" fill="none"/>
+      <circle cx="94" cy="117.5" r="14" fill="#d9e9fe"/>
+      <path d="M110 146L104 144L106 206L122 207L110 146" fill="none" stroke="#d9e9fe" stroke-width="3" opacity="0.65"/>
+      <path d="M122 207L119 263L142 310" fill="none" stroke="#ff7847" stroke-width="6" opacity="1"/>
+      <path d="M142 310L149 315L125 322L142 310" fill="none" stroke="#ff7847" stroke-width="3.6" opacity="1"/>
+      <circle cx="119" cy="263" r="5" fill="#ff7847" stroke="#d9e9fe" stroke-width="1.8"/>
+      <circle cx="142" cy="310" r="4" fill="#ff7847" stroke="#d9e9fe" stroke-width="1.5"/>
+      <circle cx="122" cy="207" r="4" fill="#d9e9fe" stroke="none" stroke-width="0"/>
+      <circle cx="106" cy="206" r="4" fill="#d9e9fe" stroke="none" stroke-width="0"/>
+      <path d="M110 146L109 180L75 187" fill="none" stroke="#101e32" stroke-width="11" opacity="1"/>
+      <path d="M110 146L109 180L75 187" fill="none" stroke="#ff602d" stroke-width="7.5" opacity="1"/>
+      <circle cx="110" cy="146" r="4" fill="#d9e9fe" stroke="none" stroke-width="0"/>
+      <circle cx="75" cy="187" r="4.2" fill="#d9e9fe" stroke="none" stroke-width="0"/>
+      <circle cx="109" cy="180" r="17" fill="#ff6e3933" stroke="none" stroke-width="0"/>
+      <circle cx="109" cy="180" r="8" fill="#ff5a20" stroke="#fff" stroke-width="2.5"/>
+    </g>
+    <g transform="translate(760 0)" stroke-linecap="round" stroke-linejoin="round">
+      <text x="217" y="142" fill="#bacedf" font-size="19">第 77 帧</text>
+      <text x="216" y="186" font-weight="bold" font-size="29">左脚离地</text>
+      <text x="214" y="255" fill="#ff895b" font-weight="bold" font-size="48" letter-spacing="-1">73.4°</text>
+      <text x="217" y="286" fill="#c5d5ec" font-size="19">左肘内角</text>
+      <path d="M118 138L137 157L142 182" fill="none" stroke="#4caeff" stroke-width="5.5" opacity="0.84"/>
+      <circle cx="137" cy="157" r="4" fill="#4caeff" stroke="#d9e9fe" stroke-width="1.3"/>
+      <circle cx="142" cy="182" r="3" fill="#d9e9fe" stroke="none" stroke-width="0"/>
+      <path d="M107 201L64 212L71 261" fill="none" stroke="#4caeff" stroke-width="6" opacity="1"/>
+      <path d="M71 261L74 268L50 275L71 261" fill="none" stroke="#4caeff" stroke-width="3.6" opacity="1"/>
+      <circle cx="64" cy="212" r="5" fill="#4caeff" stroke="#d9e9fe" stroke-width="1.8"/>
+      <circle cx="71" cy="261" r="4" fill="#4caeff" stroke="#d9e9fe" stroke-width="1.5"/>
+      <path d="M100 114.5L109 132L115 204" stroke="#d9e9fe" stroke-width="6" fill="none"/>
+      <circle cx="100" cy="114.5" r="14" fill="#d9e9fe"/>
+      <path d="M108 141L118 138L107 201L121 205L108 141" fill="none" stroke="#d9e9fe" stroke-width="3" opacity="0.65"/>
+      <path d="M121 205L139 254L179 290" fill="none" stroke="#ff7847" stroke-width="6" opacity="1"/>
+      <path d="M179 290L186 290L183 317L179 290" fill="none" stroke="#ff7847" stroke-width="3.6" opacity="1"/>
+      <circle cx="139" cy="254" r="5" fill="#ff7847" stroke="#d9e9fe" stroke-width="1.8"/>
+      <circle cx="179" cy="290" r="4" fill="#ff7847" stroke="#d9e9fe" stroke-width="1.5"/>
+      <circle cx="121" cy="205" r="4" fill="#d9e9fe" stroke="none" stroke-width="0"/>
+      <circle cx="107" cy="201" r="4" fill="#d9e9fe" stroke="none" stroke-width="0"/>
+      <path d="M108 141L95 170L76 153" fill="none" stroke="#101e32" stroke-width="11" opacity="1"/>
+      <path d="M108 141L95 170L76 153" fill="none" stroke="#ff602d" stroke-width="7.5" opacity="1"/>
+      <circle cx="108" cy="141" r="4" fill="#d9e9fe" stroke="none" stroke-width="0"/>
+      <circle cx="76" cy="153" r="4.2" fill="#d9e9fe" stroke="none" stroke-width="0"/>
+      <circle cx="95" cy="170" r="17" fill="#ff6e3933" stroke="none" stroke-width="0"/>
+      <circle cx="95" cy="170" r="8" fill="#ff5a20" stroke="#fff" stroke-width="2.5"/>
+    </g>
+  </g>
+</svg>

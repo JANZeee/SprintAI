@@ -2,7 +2,9 @@
 
 ## 人体检测与姿态估计
 
-首次分析前无需联网下载模型。两个 ONNX 文件来自 OpenMMLab 官方模型服务器，分别是下列发布包内的 `end2end.onnx`，只修改了文件名。可在本目录执行 `shasum -a 256 *.onnx` 核对文件。
+Git 仓库不包含模型权重。按[快速安装](../README.md#快速安装)准备 Python 环境后，在项目根目录运行 `python scripts/prepare_models.py --only pose` 联网下载并校验两个动捕模型。已下载的文件可用 `python scripts/prepare_models.py --only pose --check` 离线检查。校验通过后，动捕可以离线运行。
+
+两个 ONNX 文件来自 OpenMMLab 官方模型服务器，分别是下列发布包内的 `end2end.onnx`，只修改了文件名。可在本目录执行 `shasum -a 256 *.onnx` 核对文件。
 
 | 文件 | 模型和用途 | SHA-256 |
 | --- | --- | --- |
@@ -24,7 +26,7 @@
 
 ## 知识库检索模型 E5
 
-[本地语义检索模块](../semantic.py)使用多语言 E5 将教练问题和知识库段落转换成向量，供跨语言检索使用。姿态测量由上面的检测与姿态模型完成，教练答复由单独配置的本地语言模型生成。段落相似度只反映文本匹配程度，不能衡量训练建议的有效性。
+[本地语义检索模块](../semantic.py)使用多语言 E5 将教练问题和知识库段落转换成向量，供跨语言检索使用。姿态测量由上面的检测与姿态模型完成，教练解读可由另行配置的本机或云端语言模型生成。段落相似度只反映文本匹配程度，不能衡量训练建议的有效性。
 
 原始模型为 [intfloat/multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small)。本机使用 [Xenova 量化 ONNX 版本](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78)，固定提交为 `761b726dd34fb83930e26aab4e9ac3899aa1fa78`。在 `models` 目录运行 `shasum -a 256 e5/model_quantized.onnx e5/tokenizer.json` 即可核对。下列本地校验值与该提交的[文件元数据](https://huggingface.co/api/models/Xenova/multilingual-e5-small/revision/761b726dd34fb83930e26aab4e9ac3899aa1fa78?blobs=true)一致。
 
@@ -37,7 +39,7 @@
 
 - 中文问题也使用 `query: ` 前缀。知识库条目以 `passage: ` 开头，后接章节名和正文。分词后每条输入最多保留 480 个词元，超过部分不参与本次编码。
 - ONNX Runtime 在 CPU 上运行。用注意力掩码排除补齐位置后，汇总有效词元的隐藏向量，再做 L2 归一化。对非零向量，这与先按掩码求均值再做 L2 归一化等价。每条输入得到一个 384 维单精度向量。
-- 在 SprintAI 目录使用项目 Python 环境运行 `python semantic.py`。若通过本机启动脚本安装环境，可直接运行 `../../work/venv/bin/python semantic.py`。脚本读取 `library` 中 papers、books、sprint 和 training 的 `index.json`，把向量缓存到 `library/vectors/`。缓存键包含编码版本和段落文本。已通过维度与有限值检查的同版本缓存会复用，缺失或失效的缓存会重建。更换模型或调整编码规则时，应同步更新 `semantic.py` 的 `VERSION` 再运行脚本，避免沿用旧向量。
+- 在项目根目录激活 Python 环境，运行 `python scripts/prepare_models.py --only e5` 下载检索模型，再运行 `python semantic.py` 生成索引。若通过本机启动脚本安装环境，可直接运行 `../../work/venv/bin/python semantic.py`。脚本读取 `library` 中 `papers`、`books`、`sprint`、`training` 和 `coaching` 的 `index.json`，把向量缓存到 `library/vectors/`。缓存键包含编码版本和段落文本。已通过维度与有限值检查的同版本缓存会复用，缺失或失效的缓存会重建。更换模型或调整编码规则时，应同步更新 `semantic.py` 的 `VERSION` 再运行脚本，避免沿用旧向量。
 
 ### 来源与许可
 
